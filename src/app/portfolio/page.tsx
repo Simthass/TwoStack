@@ -78,6 +78,7 @@ export default function PortfolioPage() {
                           src={study.heroImage}
                           alt={study.heroImageAlt}
                           fill
+                          sizes="(max-width: 768px) 50vw, (max-width: 1300px) 33vw, 430px"
                           className="object-cover"
                         />
                       </div>

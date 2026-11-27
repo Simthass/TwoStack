@@ -16,7 +16,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-start">
           <div>
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: "easeOut" as const }}
               className="font-inter text-[13px] tracking-wider text-white/40 mb-5"
@@ -24,7 +24,7 @@ export default function Hero() {
               - Services
             </motion.div>
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.6,
@@ -34,10 +34,10 @@ export default function Hero() {
               className="font-satoshi font-bold text-white leading-[1.05]"
               style={{ fontSize: "clamp(2.25rem, 4.5vw, 4rem)" }}
             >
-              One system. Three layers. Everything your business runs on.
+              Software development services in Sri Lanka.
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.6,
@@ -52,7 +52,7 @@ export default function Hero() {
               together, as one system.
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.6,
@@ -67,7 +67,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.6,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { SERVICE_LINKS } from "@/lib/site";
+import { SERVICE_LINKS, SITE } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
 type FormState = {
@@ -45,6 +45,10 @@ function ContactInput({
       <input
         required={required}
         type={type}
+        name={label === "Phone / WhatsApp" ? "phone" : label.toLowerCase()}
+        autoComplete={type === "email" ? "email" : type === "tel" ? "tel" : label === "Name" ? "name" : "organization"}
+        maxLength={type === "email" ? 254 : type === "tel" ? 40 : label === "Name" ? 100 : 120}
+        minLength={label === "Name" ? 2 : undefined}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
@@ -54,8 +58,12 @@ function ContactInput({
   );
 }
 
-export default function ContactForm() {
-  const [form, setForm] = useState<FormState>(initialState);
+export default function ContactForm({ initialService }: { initialService?: string }) {
+  const [form, setForm] = useState<FormState>({
+    ...initialState,
+    services: SERVICE_LINKS.some((service) => service.href === `/services/${initialService}`)
+      ? [`/services/${initialService}`] : [],
+  });
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -93,7 +101,9 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={submit} className="border-t border-black/12">
+    <>
+    <noscript><p className="py-6 font-inter text-sm">Send your project brief through <a href={SITE.whatsapp} className="underline">WhatsApp</a> or <a href={`mailto:${SITE.email}`} className="underline">email</a>.</p></noscript>
+    <form onSubmit={submit} className="js-contact-form border-t border-black/12">
       <label className="absolute -left-[10000px]" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label>
       <div className="grid grid-cols-1 md:grid-cols-2">
         <ContactInput
@@ -161,6 +171,9 @@ export default function ContactForm() {
         <textarea
           required
           rows={5}
+          name="message"
+          minLength={10}
+          maxLength={4000}
           value={form.message}
           onChange={(e) => setForm((current) => ({ ...current, message: e.target.value }))}
           placeholder="Tell us what is happening today, what is slowing the business down, and what a successful outcome would look like."
@@ -182,5 +195,6 @@ export default function ContactForm() {
       </div>
       <p role="status" aria-live="polite" className="mt-4 font-inter text-sm text-black/70">{status}</p>
     </form>
+    </>
   );
 }

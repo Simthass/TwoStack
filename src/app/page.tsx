@@ -10,6 +10,7 @@ import FAQSection from "@/components/FAQSection";
 import ProcessSection from "@/components/ProcessSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import { jsonLd } from "@/lib/seo";
 import { FAQS } from "@/lib/faq-data";
 import { getPublishedArticles } from "@/lib/sanity";
 import Link from "next/link";
@@ -120,7 +121,7 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema),
+          __html: jsonLd(faqSchema),
         }}
       />
     </>

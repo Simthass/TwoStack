@@ -4,7 +4,6 @@
 
 import { motion } from "framer-motion";
 import { useRef } from "react";
-import { useInView } from "framer-motion";
 
 const layers = [
   {
@@ -103,7 +102,6 @@ const staggerContainer = {
 
 export default function SystemLayers() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   return (
     <section
@@ -114,8 +112,8 @@ export default function SystemLayers() {
       <div className="mx-auto max-w-[1300px]">
         <motion.div
           variants={fadeUpVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="mb-12 lg:mb-16"
         >
           <div className="font-inter text-[13px] tracking-wider text-[#000000]/40 mb-3">
@@ -131,8 +129,8 @@ export default function SystemLayers() {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="flex flex-col gap-14"
         >
           {layers.map((layer) => (

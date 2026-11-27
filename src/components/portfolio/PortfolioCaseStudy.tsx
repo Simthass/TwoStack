@@ -87,6 +87,7 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
                   alt={study.heroImageAlt}
                   width={1919}
                   height={1079}
+                  sizes="(max-width: 1300px) 100vw, 1300px"
                   className="h-auto w-full object-cover"
                   priority
                 />
@@ -108,6 +109,7 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
                       src={image.src}
                       alt={image.alt}
                       fill
+                      sizes="(max-width: 1300px) 50vw, 650px"
                       className="object-cover"
                     />
                   </div>

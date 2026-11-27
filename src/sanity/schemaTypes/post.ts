@@ -1,11 +1,16 @@
 import { defineField, defineType } from "sanity";
+import { SERVICE_LINKS } from "../../lib/site";
 
 export const post = defineType({
   name: "post", title: "Articles", type: "document",
   groups: [{ name: "content", title: "Article" }, { name: "seo", title: "SEO" }],
   fields: [
     defineField({ name: "title", title: "Title", type: "string", group: "content", validation: (Rule) => Rule.required().max(100) }),
-    defineField({ name: "slug", title: "URL slug", type: "slug", group: "content", options: { source: "title", maxLength: 90 }, validation: (Rule) => Rule.required() }),
+    defineField({ name: "slug", title: "URL slug", type: "slug", group: "content", options: { source: "title", maxLength: 90 }, validation: (Rule) => Rule.required().custom((value) => {
+      const slug = value?.current;
+      return typeof slug === "string" && slug.length <= 90 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+        ? true : "Use lowercase letters, numbers and single hyphens, up to 90 characters.";
+    }) }),
     defineField({ name: "summary", title: "Summary", type: "text", rows: 3, group: "content", description: "A useful description of the article for readers and listing pages.", validation: (Rule) => Rule.required().min(40).max(300) }),
     defineField({ name: "category", title: "Category", type: "string", group: "content", options: { list: ["Ecommerce", "Operations", "Product planning", "Web development", "Automation", "Case notes"] }, validation: (Rule) => Rule.required() }),
     defineField({ name: "authorName", title: "Author name", type: "string", group: "content", description: "Use a real contributor or the TwoStack team.", validation: (Rule) => Rule.required() }),
@@ -17,7 +22,7 @@ export const post = defineType({
     ], validation: (Rule) => Rule.required().min(1) }),
     defineField({ name: "relatedService", title: "Related service", type: "object", group: "content", fields: [
       { name: "label", title: "Link label", type: "string", validation: (Rule) => Rule.required() },
-      { name: "href", title: "Service page", type: "string", options: { list: ["/services/web-development", "/services/ecommerce-development", "/services/mobile-development", "/services/erp-systems-development", "/services/ai-automation", "/services/whatsapp-ai-chatbot", "/services/custom-software-development"] }, validation: (Rule) => Rule.required() },
+      { name: "href", title: "Service page", type: "string", options: { list: SERVICE_LINKS.map(({ label, href }) => ({ title: label, value: href })) }, validation: (Rule) => Rule.required() },
     ], validation: (Rule) => Rule.required() }),
     defineField({ name: "relatedCaseStudy", title: "Related case study (optional)", type: "object", group: "content", fields: [
       { name: "label", title: "Link label", type: "string" },

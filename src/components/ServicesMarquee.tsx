@@ -1,41 +1,48 @@
 "use client";
 
-import { motion, useInView, type Variants } from "framer-motion";
+import Link from "next/link";
+import { motion, type Variants } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 const SERVICES = [
   {
     id: "01",
+    href: "/services/web-development",
     title: "Web & Ecommerce Development",
     subtitle:
       "Fast, modern websites and online stores, connected to Sri Lankan bank payments and built to turn visitors into customers.",
   },
   {
     id: "02",
+    href: "/services/whatsapp-ai-chatbot",
     title: "WhatsApp AI Chatbot",
     subtitle:
       "A custom chatbot that replies to your customers on WhatsApp in Sinhala, Tamil, English, Singlish and Thanglish, and understands voice notes and product photos.",
   },
   {
     id: "03",
+    href: "/services/ai-automation",
     title: "AI Software Automation",
     subtitle:
       "AI built into your own software: document search, automatic reports, smart task routing and workflow automation.",
   },
   {
     id: "04",
+    href: "/services/mobile-development",
     title: "Mobile App Development",
     subtitle:
       "iOS and Android apps that connect smoothly with your website and backend, so everything stays in sync.",
   },
   {
     id: "05",
+    href: "/services/erp-systems-development",
     title: "ERP Systems Development",
     subtitle:
       "POS, inventory, finance, HR and other ERP modules connected in one system, syncing in real time across your entire business.",
   },
   {
     id: "06",
+    href: "/services/custom-software-development",
     title: "Custom Software Development",
     subtitle:
       "We turn your ideas into easy-to-use digital tools, built from the ground up exactly the way you need them.",
@@ -83,7 +90,6 @@ const rowVariants: Variants = {
 export default function ServicesMarquee() {
   const sectionRef = useRef<HTMLElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -109,8 +115,8 @@ export default function ServicesMarquee() {
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-12">
         <motion.div
           variants={headlineVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="mb-6 w-full text-center sm:mb-8 md:mb-12 lg:mb-16"
         >
           <h2
@@ -133,8 +139,8 @@ export default function ServicesMarquee() {
                 <motion.div
                   custom={index}
                   variants={rowVariants}
-                  initial="hidden"
-                  animate={isInView ? "visible" : "hidden"}
+                  initial={false}
+                  animate="visible"
                   className="group relative"
                   onMouseEnter={() => !isMobile && setHoveredIndex(index)}
                   onMouseLeave={() => !isMobile && setHoveredIndex(null)}
@@ -174,7 +180,8 @@ export default function ServicesMarquee() {
                     </motion.div>
 
                     <motion.div
-                      className="absolute inset-0 flex items-center justify-center"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 flex items-center justify-center"
                       animate={{
                         opacity: isHovered ? 1 : 0,
                         y: isHovered ? 0 : 20,
@@ -221,6 +228,10 @@ export default function ServicesMarquee() {
                     </motion.div>
                   </div>
                 </motion.div>
+                <div className="flex justify-center gap-5 pb-3 font-inter text-sm">
+                  <Link href={service.href} className="underline underline-offset-4">Explore {service.title} ↗</Link>
+                  {service.id === "01" && <Link href="/services/ecommerce-development" className="underline underline-offset-4">Ecommerce details ↗</Link>}
+                </div>
 
                 {index < SERVICES.length - 1 && (
                   <div className="my-2 w-full border-t border-black/20 sm:my-3 md:my-5" />

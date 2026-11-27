@@ -9,6 +9,10 @@ export default function ArticleMedia({
   image: ArticleImage;
   cover?: boolean;
 }) {
+  const asset = image.asset as { _ref?: string } | undefined;
+  const dimensions = asset?._ref?.match(/-(\d+)x(\d+)-[a-z]+$/i);
+  const width = dimensions ? Number(dimensions[1]) : 1200;
+  const height = dimensions ? Number(dimensions[2]) : cover ? 675 : 800;
   return (
     <figure className={cover ? "mt-12" : "my-10"}>
       <div className="overflow-hidden rounded-md bg-[#f2f2f2]">
@@ -16,6 +20,8 @@ export default function ArticleMedia({
           src={sanityImageUrl(image)}
           alt={image.alt}
           cover={cover}
+          width={width}
+          height={height}
         />
       </div>
       {image.caption && (

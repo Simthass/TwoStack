@@ -9,13 +9,13 @@ import ContactClickTracking from "@/components/ContactClickTracking";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-inter-loaded",
   display: "swap",
 });
 
 const satoshi = localFont({
   src: "../fonts/Satoshi-Variable.woff2",
-  variable: "--font-satoshi",
+  variable: "--font-satoshi-loaded",
   display: "swap",
   weight: "300 900",
   adjustFontFallback: "Arial",
@@ -89,6 +89,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(organizationGraph) }}
         />
+        <noscript><style>{`.js-contact-form { display: none !important; }`}</style></noscript>
         {children}
         <Analytics />
         <ContactClickTracking />

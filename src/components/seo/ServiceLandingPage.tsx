@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Grain from "@/components/Grain";
@@ -8,6 +9,7 @@ import type { ServicePageData } from "@/lib/service-data";
 import { SERVICE_ORDER, SERVICES } from "@/lib/service-data";
 import { getPublishedArticles } from "@/lib/sanity";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import ServiceEvidence from "@/components/seo/ServiceEvidence";
 import ChatDemo from "@/components/seo/ChatDemo";
 
 export default async function ServiceLandingPage({
@@ -74,10 +76,10 @@ export default async function ServiceLandingPage({
                   )}
                   <div className="mt-9 flex flex-wrap gap-3">
                     <Link
-                      href="/contact"
+                      href={`/contact?service=${encodeURIComponent(service.slug)}`}
                       className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-inter text-sm font-medium text-black transition-all hover:-translate-y-0.5 hover:bg-white/90"
                     >
-                      Discuss this project <span aria-hidden="true">↗</span>
+                      Discuss this project <ArrowUpRight aria-hidden="true" size={16} />
                     </Link>
                     <Link
                       href="/process"
@@ -384,6 +386,8 @@ export default async function ServiceLandingPage({
           </div>
         </section>
 
+        <ServiceEvidence slug={service.slug} />
+
         {guides.length > 0 && (
           <section className="bg-[#f8f8f8] px-5 py-16 sm:px-6 lg:px-[35px]">
             <div className="mx-auto max-w-[1300px]">
@@ -407,7 +411,7 @@ export default async function ServiceLandingPage({
                       {article.title}
                     </h3>
                     <span className="mt-5 block font-inter text-sm text-black/55">
-                      Read guide ↗
+                      Read guide <ArrowUpRight aria-hidden="true" size={16} className="inline-block" />
                     </span>
                   </Link>
                 ))}
@@ -432,7 +436,7 @@ export default async function ServiceLandingPage({
                   href="/services"
                   className="font-inter text-sm text-black/55 hover:text-black"
                 >
-                  View all services ↗
+                  View all services <ArrowUpRight aria-hidden="true" size={16} className="inline-block" />
                 </Link>
               </div>
             </Reveal>

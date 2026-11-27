@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -7,7 +8,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== request.nextUrl.origin && origin !== "https://www.twostack.lk") {
+  if (origin && origin !== request.nextUrl.origin && origin !== SITE.url && origin !== "https://www.twostack.lk") {
     return NextResponse.json({ error: "Invalid origin." }, { status: 403 });
   }
   if (Number(request.headers.get("content-length") || 0) > 12_000) {
@@ -47,6 +48,7 @@ export async function POST(request: NextRequest) {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from, to: [to], reply_to: email, subject: `TwoStack enquiry: ${name}`, text }),
       cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
       console.error("Contact delivery failed with provider status", response.status);

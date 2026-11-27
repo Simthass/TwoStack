@@ -36,7 +36,7 @@ export default function BlogGrid({
             More articles
           </h2>
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter articles by category"
             className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
@@ -45,9 +45,8 @@ export default function BlogGrid({
               return (
                 <button
                   key={tab}
-                  role="tab"
                   type="button"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   onClick={() => setActive(tab)}
                   className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-inter text-sm transition-colors ${
                     isActive

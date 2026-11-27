@@ -261,8 +261,8 @@ function CardVisual({ id, tint }: { id: string; tint: string }) {
       return (
         <div className="grid grid-cols-3 gap-2 w-[85%]">
           {[
-            { label: "Sales", value: "Rs. 1.2M" },
-            { label: "Load time", value: "0.4s" },
+            { label: "Demo sales", value: "Rs. 1.2M" },
+            { label: "Demo load time", value: "0.4s" },
             { label: "Orders", value: "84" },
           ].map((stat, i) => (
             <div

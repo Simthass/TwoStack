@@ -15,18 +15,22 @@ export default function SanityImage({
   src,
   alt,
   cover,
+  width,
+  height,
 }: {
   src: string;
   alt: string;
   cover: boolean;
+  width: number;
+  height: number;
 }) {
   return (
     <Image
       loader={webpLoader}
       src={src}
       alt={alt}
-      width={1200}
-      height={cover ? 675 : 800}
+      width={width}
+      height={height}
       sizes={
         cover
           ? "(max-width: 1000px) 100vw, 1000px"

@@ -67,7 +67,7 @@ export const organizationGraph = {
       url: SITE.url,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE.url}/images/logo.png`,
+        url: `${SITE.url}/images/Logo.png`,
       },
       image: `${SITE.url}/og-image.jpg`,
       description: SITE.description,
@@ -140,7 +140,7 @@ export function serviceSchema(input: {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${SITE.url}${input.path}/#service`,
+    "@id": `${SITE.url}${input.path}#service`,
     name: input.name,
     description: input.description,
     url: `${SITE.url}${input.path}`,
@@ -183,7 +183,7 @@ export function webPageSchema(input: {
   return {
     "@context": "https://schema.org",
     "@type": input.type ?? "WebPage",
-    "@id": `${SITE.url}${input.path}/#webpage`,
+    "@id": `${SITE.url}${input.path || "/"}#webpage`,
     url: `${SITE.url}${input.path}`,
     name: input.name,
     description: input.description,

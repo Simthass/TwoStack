@@ -42,13 +42,10 @@ export default function LiveDemo() {
         setVisible((v) => [...v, script[idx]]);
         setIdx((n) => n + 1);
       } else {
-        const reset = setTimeout(() => {
-          setVisible([]);
-          setIdx(0);
-        }, 2200);
-        return () => clearTimeout(reset);
+        setVisible([]);
+        setIdx(0);
       }
-    }, STEP_DELAY);
+    }, idx < script.length ? STEP_DELAY : 2200);
     return () => clearTimeout(timer);
   }, [idx, isInView]);
 
@@ -69,27 +66,27 @@ export default function LiveDemo() {
       <div className="mx-auto max-w-[1300px]">
         <motion.div
           variants={fadeUpVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="mb-12 text-center"
         >
           <h2
             className="font-satoshi font-bold text-[#000000] leading-[1.05]"
             style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
           >
-            See the automation layer answer a real enquiry.
+            See an example automated enquiry.
           </h2>
           <p className="mt-4 font-inter text-[#000000]/60 text-[15px] leading-relaxed max-w-[54ch] mx-auto">
-            This runs on loop below. In your build, it&apos;s trained on your own
-            tone, stock or services, and calendar - with a person approving
-            every reply for the first two weeks of any launch.
+            This illustrative conversation runs on a loop; it is not a live customer chat.
+            We configure a real integration around your information, available tools
+            and agreed staff approval rules.
           </p>
         </motion.div>
 
         <motion.div
           variants={fadeUpVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           transition={{ delay: 0.1 }}
           className="max-w-[380px] mx-auto rounded-2xl border border-[#000000]/10 overflow-hidden bg-white shadow-sm"
         >

@@ -2,23 +2,27 @@
   "name": "twostack",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=20.19 <22 || >=22.12" },
+  "engines": {
+    "node": ">=20.19 <22 || >=22.12"
+  },
   "scripts": {
     "dev": "next dev --webpack -p 4000",
     "build": "next build",
     "start": "next start -p 4000",
     "lint": "eslint",
-    "import:articles": "node --import tsx scripts/import-articles.ts"
+    "import:articles": "node --import tsx scripts/import-articles.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@next/env": "^16.2.7",
+    "@next/env": "^16.4.6",
     "@portabletext/react": "^8.0.1",
     "@portabletext/types": "^4.0.2",
     "@sanity/client": "^7.27.0",
     "@sanity/image-url": "^2.1.1",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.23.0",
-    "next": "16.2.7",
+    "next": "^16.4.6",
     "next-sanity": "^13.3.2",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -31,7 +35,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.7",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

@@ -2,7 +2,6 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { useInView } from "framer-motion";
 
 const steps = [
   {
@@ -47,7 +46,6 @@ const staggerContainer = {
 export default function Process() {
   const sectionRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   const { scrollYProgress } = useScroll({
     target: progressRef,
@@ -65,8 +63,8 @@ export default function Process() {
       <div className="mx-auto max-w-[1300px]">
         <motion.div
           variants={fadeUpVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="mb-12 text-center"
         >
           <h2
@@ -79,8 +77,8 @@ export default function Process() {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="relative pl-8 max-w-2xl mx-auto"
           ref={progressRef}
         >

@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 
 const LINKS = [
   { label: "Home", href: "/" },
@@ -40,24 +39,6 @@ function NavLink({
   onClick?: () => void;
 }) {
   const [isHovered, setIsHovered] = useState(false);
-  const router = useRouter();
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (onClick) onClick();
-
-    if (href.startsWith("#")) {
-      const sectionId = href.substring(1);
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      } else {
-        router.push(`/${href}`);
-      }
-    } else {
-      router.push(href);
-    }
-  };
 
   return (
     <li>
@@ -66,7 +47,7 @@ function NavLink({
         className="font-inter text-[13px] font-medium tracking-[0.06em] text-white/60 hover:text-white transition-colors duration-300 relative inline-block py-1 cursor-pointer"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={handleClick}
+        onClick={onClick}
       >
         {label}
         <span
@@ -82,41 +63,31 @@ function NavLink({
 
 export default function Nav() {
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [scrollUpTimer, setScrollUpTimer] = useState<NodeJS.Timeout | null>(
-    null,
-  );
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 50) {
-        if (scrollUpTimer) {
-          clearTimeout(scrollUpTimer);
-          setScrollUpTimer(null);
-        }
+      if (currentScrollY < 50) {
+        clearTimeout(timer);
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY) {
+        clearTimeout(timer);
         setIsVisible(false);
       } else if (currentScrollY < lastScrollY) {
-        if (scrollUpTimer) {
-          clearTimeout(scrollUpTimer);
-          setScrollUpTimer(null);
-        }
-        const timer = setTimeout(() => {
-          setIsVisible(true);
-          setScrollUpTimer(null);
-        }, 500);
-        setScrollUpTimer(timer);
+        clearTimeout(timer);
+        timer = setTimeout(() => setIsVisible(true), 500);
       }
-      setLastScrollY(currentScrollY);
+      lastScrollY = currentScrollY;
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (scrollUpTimer) clearTimeout(scrollUpTimer);
+      clearTimeout(timer);
     };
-  }, [lastScrollY, scrollUpTimer]);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -145,7 +116,7 @@ export default function Nav() {
   return (
     <>
       <motion.nav
-        initial={{ opacity: 0, y: -24 }}
+        initial={false}
         animate={{
           opacity: 1,
           y: isVisible ? 0 : -80,
@@ -160,6 +131,8 @@ export default function Nav() {
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="md:hidden flex flex-col justify-center gap-[5px] p-1 justify-self-start z-50"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
           <span
             className={`block w-[22px] h-[2px] bg-white transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? "rotate-45 translate-y-[5px]" : ""}`}
@@ -230,6 +203,7 @@ export default function Nav() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: "easeOut" as const }}
+            id="mobile-navigation"
             className="fixed inset-0 z-40 bg-[#000000] md:hidden flex flex-col items-center justify-center px-6"
           >
             <button

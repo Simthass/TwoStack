@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { SERVICE_LINKS, SITE } from "@/lib/site";
 
@@ -73,13 +73,19 @@ const getSocialIcon = (name: string) => {
     );
   }
 
-  // Fallback if there's a social link that doesn't match the above
   return <span className="capitalize text-xs">{name}</span>;
 };
 
 export default function Footer() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Subtle scroll-linked rise for the bottom brand showcase
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end end"],
+  });
+  const brandY = useTransform(scrollYProgress, [0, 1], [36, 0]);
+  const brandScale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
 
   const fadeUpVariants = {
     hidden: { opacity: 0, y: 18 },
@@ -93,13 +99,13 @@ export default function Footer() {
   return (
     <footer
       ref={sectionRef}
-      className="relative w-full border-t border-white/10 bg-[#000000] text-white"
+      className="relative w-full overflow-hidden border-t border-white/10 bg-[#000000] text-white"
     >
       <motion.div
         variants={fadeUpVariants}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        className="mx-auto max-w-[1300px] px-6 py-12 md:px-12 md:py-16"
+        initial={false}
+        animate="visible"
+        className="mx-auto max-w-[1300px] px-6 pt-12 md:px-12 md:pt-16"
       >
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
@@ -179,7 +185,6 @@ export default function Footer() {
         <div className="flex flex-col gap-6 pt-7 font-inter text-xs text-white/25 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} TwoStack. All rights reserved.</p>
 
-          {/* Updated Social Icons */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {Object.entries(SITE.social).map(([name, url]) => (
               <a
@@ -188,7 +193,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={name}
-                className="text-white/40 transition-colors hover:text-white p-1"
+                className="p-1 text-white/40 transition-colors hover:text-white"
               >
                 {getSocialIcon(name)}
               </a>
@@ -196,6 +201,44 @@ export default function Footer() {
           </div>
         </div>
       </motion.div>
+
+      {/* Full-Width Architectural Brand Showcase */}
+      <div
+        aria-hidden="true"
+        className="group relative mt-10 w-full select-none pt-12 pb-8 md:mt-14 md:pt-16 md:pb-12"
+      >
+        {/* Masked Engineering Grid Background */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_75%_85%_at_50%_60%,#000_30%,transparent_100%)]" />
+
+        {/* Subtle Top Horizon Beam */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+        <motion.div
+          style={{ y: brandY, scale: brandScale }}
+          className="relative mx-auto flex max-w-[1300px] items-center justify-center gap-3.5 px-6 sm:gap-6 md:gap-8 md:px-12"
+        >
+          {/* Beveled Glass Logo Badge */}
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-b from-white/[0.1] to-white/[0.02] p-2.5 shadow-[0_0_50px_rgba(255,255,255,0.07),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-md transition-transform duration-500 group-hover:scale-105 sm:h-20 sm:w-20 sm:rounded-3xl sm:p-4 md:h-28 md:w-28 md:p-5 lg:h-32 lg:w-32">
+            <Image
+              src="/images/Logo.png"
+              alt=""
+              width={128}
+              height={128}
+              className="h-full w-full object-contain drop-shadow-[0_4px_16px_rgba(255,255,255,0.2)]"
+            />
+          </div>
+
+          {/* Dual-Tone Solid + Outlined Wordmark */}
+          <div className="flex items-baseline font-inter text-[12vw] font-bold leading-[0.9] tracking-[-0.045em] xl:text-[168px]">
+            <span className="bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent">
+              Two
+            </span>
+            <span className="text-transparent transition-all duration-500 [-webkit-text-stroke:1.5px_rgba(255,255,255,0.35)] group-hover:[-webkit-text-stroke:1.5px_rgba(255,255,255,0.85)] md:[-webkit-text-stroke:2px_rgba(255,255,255,0.35)]">
+              Stack
+            </span>
+          </div>
+        </motion.div>
+      </div>
     </footer>
   );
 }

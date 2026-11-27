@@ -1,11 +1,10 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
 
 export default function CtaFooter() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   const fadeUpVariants = {
     hidden: { opacity: 0, y: 24 },
@@ -50,8 +49,8 @@ export default function CtaFooter() {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="relative max-w-[1000px] mx-auto text-center"
         >
           <motion.span

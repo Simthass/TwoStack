@@ -71,8 +71,8 @@ export default function BrandStrip() {
       className="relative w-full bg-[#fdfdfe] overflow-hidden py-4 md:py-6"
     >
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        initial={false}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="text-center pb-4 md:pb-5"
       >
@@ -91,7 +91,7 @@ export default function BrandStrip() {
               className="relative px-4 py-4 md:px-6 md:py-5 border-r border-b border-black/15 bg-white/20 hover:bg-white/40 transition-all duration-500 overflow-hidden h-[80px] md:h-[100px] flex items-center justify-center"
             >
               <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   {brand && (
                     <motion.div
                       key={`${boxIndex}-${brand.id}`}

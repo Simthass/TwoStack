@@ -7,7 +7,7 @@ import { articleDate, articleDateTime, publishedArticles } from "@/lib/blog";
 import { getPublishedArticle, getPublishedArticles } from "@/lib/sanity";
 import ArticleBody from "@/components/blog/ArticleBody";
 import ArticleMedia from "@/components/blog/ArticleMedia";
-import { createMetadata, jsonLd } from "@/lib/seo";
+import { breadcrumbSchema, createMetadata, jsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -67,6 +67,11 @@ export default async function ArticlePage({
     .filter((item) => item.slug !== slug && item.category === article.category)
     .slice(0, 2);
   const schema = [
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Insights", path: "/blog" },
+      { name: article.title, path },
+    ]),
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -80,6 +85,9 @@ export default async function ArticlePage({
       author: {
         "@type": article.author === "TwoStack team" ? "Organization" : "Person",
         name: article.author,
+        ...(article.author === "TwoStack team"
+          ? { "@id": `${SITE.url}/#organization`, url: `${SITE.url}/about` }
+          : {}),
       },
       publisher: { "@id": `${SITE.url}/#organization` },
       inLanguage: SITE.language,

@@ -1,11 +1,10 @@
 "use client";
 
-import { motion, useInView, Variants } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { useRef } from "react";
 
 export default function AboutIntroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
   const fadeUpVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -31,8 +30,8 @@ export default function AboutIntroSection() {
     >
       <motion.div
         variants={staggerContainer}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        initial={false}
+        animate="visible"
         className="max-w-5xl mx-auto flex flex-col items-center text-center"
       >
         <motion.h2

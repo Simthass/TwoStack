@@ -2,17 +2,28 @@
 
 @import "tailwindcss";
 
-@theme {
-  --font-inter: "Inter", sans-serif;
-  --font-satoshi: "Satoshi", sans-serif;
+@theme inline {
+  --font-inter: var(--font-inter-loaded), sans-serif;
+  --font-satoshi: var(--font-satoshi-loaded), sans-serif;
 }
 
 body {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-inter-loaded), sans-serif;
   background-color: #ffffff;
 }
 
 ::selection {
   background: #000000;
   color: #ffffff;
+}
+
+/* Visible keyboard focus without changing mouse interactions. */
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

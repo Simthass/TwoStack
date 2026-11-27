@@ -1,12 +1,12 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef, useState } from "react";
+import { SITE } from "@/lib/site";
 import { track } from "@/lib/analytics";
 
 export default function CTASection() {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -156,8 +156,8 @@ export default function CTASection() {
 
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
           className="relative max-w-[1100px] mx-auto"
         >
           <div className="text-center mb-10 md:mb-14">
@@ -191,7 +191,8 @@ export default function CTASection() {
           >
             <div className="lg:col-span-3">
               <div className="bg-[#ffffff] rounded-2xl p-6 md:p-8 border border-black/10 shadow-sm h-full">
-                <form onSubmit={handleSubmit}>
+                <noscript><p>Send your project brief through <a href={SITE.whatsapp} className="underline">WhatsApp</a> or <a href={`mailto:${SITE.email}`} className="underline">email</a>.</p></noscript>
+                <form onSubmit={handleSubmit} className="js-contact-form">
                   <label className="absolute -left-[10000px]" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} /></label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -204,6 +205,7 @@ export default function CTASection() {
                       <input
                         type="text"
                         id="name"
+                        name="name" autoComplete="name" minLength={2} maxLength={100}
                         required
                         value={formData.name}
                         onChange={(e) =>
@@ -223,6 +225,7 @@ export default function CTASection() {
                       <input
                         type="email"
                         id="email"
+                        name="email" autoComplete="email" maxLength={254}
                         required
                         value={formData.email}
                         onChange={(e) =>
@@ -244,6 +247,7 @@ export default function CTASection() {
                     <input
                       type="tel"
                       id="phone"
+                      name="phone" autoComplete="tel" maxLength={40}
                       value={formData.phone}
                       onChange={(e) =>
                         setFormData({ ...formData, phone: e.target.value })
@@ -275,7 +279,7 @@ export default function CTASection() {
                     </div>
                   </div>
 
-                  <div className="mt-4"><label htmlFor="home-project-message" className="font-inter text-black/60 text-xs uppercase tracking-wider block mb-1.5">Your project *</label><textarea id="home-project-message" required minLength={10} rows={3} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="What are you building or trying to improve?" className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 font-inter text-sm text-black outline-none focus:border-black/30" /></div>
+                  <div className="mt-4"><label htmlFor="home-project-message" className="font-inter text-black/60 text-xs uppercase tracking-wider block mb-1.5">Your project *</label><textarea id="home-project-message" name="message" maxLength={4000} required minLength={10} rows={3} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="What are you building or trying to improve?" className="w-full rounded-xl border border-black/10 bg-white px-4 py-3 font-inter text-sm text-black outline-none focus:border-black/30" /></div>
 
                   <button
                     type="submit"

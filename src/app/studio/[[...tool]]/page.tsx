@@ -1,6 +1,11 @@
 import Studio from "./Studio";
 
-export { metadata, viewport } from "next-sanity/studio";
+import type { Metadata } from "next";
+export { viewport } from "next-sanity/studio";
+export const metadata: Metadata = {
+  title: "TwoStack Editorial",
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+};
 
 export default function StudioPage() {
   const projectId = process.env.NEXT_SANITY_PROJECT_ID;

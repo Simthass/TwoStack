@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Grain from "@/components/Grain";
@@ -18,7 +17,11 @@ export const metadata: Metadata = createMetadata({
   path,
 });
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: {
+  searchParams: Promise<{ service?: string | string[] }>;
+}) {
+  const { service } = await searchParams;
+  const initialService = typeof service === "string" ? service : undefined;
   const schema = [
     webPageSchema({
       name: "Contact TwoStack",
@@ -115,7 +118,7 @@ export default function ContactPage() {
                     Enough context for a useful first conversation.
                   </h2>
                 </div>
-                <ContactForm />
+                <ContactForm initialService={initialService} />
               </div>
             </Reveal>
           </div>

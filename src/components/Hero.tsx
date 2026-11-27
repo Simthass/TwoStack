@@ -45,7 +45,7 @@ export default function HeroNew() {
       <div className="relative z-10 w-full px-4 sm:px-6 md:px-12 pt-28 sm:pt-24 md:pt-28 pb-8">
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="flex flex-col items-center justify-center text-center max-w-5xl mx-auto"
         >
@@ -128,7 +128,7 @@ export default function HeroNew() {
       </div>
 
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: EASE, delay: 1.15 }}
         className="relative z-10 pb-8 sm:pb-10 md:pb-12"

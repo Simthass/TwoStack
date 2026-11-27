@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { normalizeArticle, validArticleSlug } from "@/lib/article-data";
 import { createClient } from "next-sanity";
 import {
   createImageUrlBuilder,
@@ -29,40 +31,28 @@ const query = `*[_type == "post" && defined(slug.current) && defined(title) && d
   "author": authorName, publishedAt, "updatedAt": _updatedAt, relatedService, relatedCaseStudy, coverImage, body
 }`;
 
-export async function getPublishedArticles(): Promise<Article[]> {
-  if (!client) return [...publishedArticles];
-  try {
-    const entries = await client.fetch<Article[]>(
-      query,
-      {},
-      { next: { revalidate: 60 } },
-    );
-    return entries
-      .filter(
-        (item) =>
-          item.slug &&
-          item.title &&
-          item.body?.length &&
-          item.relatedService?.href,
-      )
-      .map((item) => ({
-        ...item,
-        status: "published" as const,
-        sections: [],
-        readingMinutes: Math.max(
-          1,
-          Math.ceil(JSON.stringify(item.body).length / 1200),
-        ),
-      }));
-  } catch (error) {
-    console.error("Could not fetch published Sanity articles", error);
-    return [...publishedArticles];
+export const getPublishedArticles = cache(async (): Promise<Article[]> => {
+  if (Boolean(projectId) !== Boolean(dataset)) {
+    throw new Error("Set both NEXT_SANITY_PROJECT_ID and NEXT_SANITY_DATASET.");
   }
-}
+  if (!client) return [...publishedArticles];
+
+  // Let ISR retain its last successful render during a CMS outage. Substituting
+  // seed content here would cache a smaller sitemap and 404 real CMS articles.
+  const entries = await client.fetch<Article[]>(
+    query,
+    {},
+    { next: { revalidate: 60 } },
+  );
+  return entries
+    .filter((item) =>
+      typeof item.slug === "string" && validArticleSlug(item.slug) &&
+      item.title && item.body?.length && Number.isFinite(Date.parse(item.publishedAt)),
+    )
+    .map(normalizeArticle);
+});
 
 export async function getPublishedArticle(slug: string) {
-  if (!/^[a-z0-9-]{1,90}$/.test(slug)) return undefined;
-  return (await getPublishedArticles()).find(
-    (article) => article.slug === slug,
-  );
+  if (!validArticleSlug(slug)) return undefined;
+  return (await getPublishedArticles()).find((article) => article.slug === slug);
 }
