@@ -1,5 +1,7 @@
+
 export const SITE = {
   name: "TwoStack",
+  alternateName: "TwoStack.lk",
   url: "https://twostack.lk",
   locale: "en_LK",
   language: "en-LK",

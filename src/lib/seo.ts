@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { SERVICE_LINKS, SITE } from "@/lib/site";
 
@@ -57,79 +58,125 @@ export function createMetadata({
   };
 }
 
-export const organizationGraph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": `${SITE.url}/#organization`,
-      name: SITE.name,
-      url: SITE.url,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE.url}/images/Logo.png`,
-      },
-      image: `${SITE.url}/og-image.jpg`,
-      description: SITE.description,
-      telephone: SITE.phoneE164,
-      email: SITE.email,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Colombo",
-        addressRegion: SITE.region,
-        addressCountry: "LK",
-      },
-      areaServed: [
-        { "@type": "Country", name: SITE.country },
-        { "@type": "Place", name: "Worldwide" },
-      ],
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "sales",
+/**
+ * Only use a public link to the actual business listing, not a search query,
+ * review form, Business Profile manager URL or an unrelated map location.
+ * The owner must confirm that a shared link resolves to TwoStack.
+ */
+export function googleBusinessProfileUrl(value?: string): string | undefined {
+  if (!value?.trim()) return undefined;
+
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || url.username || url.password || url.port) {
+      return undefined;
+    }
+
+    const host = url.hostname;
+    const path = url.pathname;
+    const isShortLink =
+      ((host === "maps.app.goo.gl" || host === "share.google") && /^\/[A-Za-z0-9_-]+\/?$/.test(path)) ||
+      (host === "goo.gl" && /^\/maps\/[A-Za-z0-9_-]+\/?$/.test(path));
+    const isGoogleMaps = host === "www.google.com" || host === "google.com" || host === "maps.google.com";
+    const hasPlaceId = Boolean(url.searchParams.get("query_place_id")?.trim());
+    const hasCid = /^\d+$/.test(url.searchParams.get("cid") ?? "");
+    const isPlaceLink = isGoogleMaps && (
+      /^\/maps\/place\/[^/]+/.test(path) ||
+      ((path === "/maps" || path === "/maps/" || (host === "maps.google.com" && path === "/")) && hasCid) ||
+      ((path === "/maps/search" || path === "/maps/search/") && hasPlaceId)
+    );
+
+    return isShortLink || isPlaceLink ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function createOrganizationGraph(profileUrl = process.env.GOOGLE_BUSINESS_PROFILE_URL) {
+  const profile = googleBusinessProfileUrl(profileUrl);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE.url}/#organization`,
+        name: SITE.name,
+        alternateName: SITE.alternateName,
+        url: SITE.url,
+        logo: {
+          "@type": "ImageObject",
+          "@id": `${SITE.url}/#logo`,
+          url: `${SITE.url}/android-chrome-512x512.png`,
+          width: 512,
+          height: 512,
+        },
+        image: `${SITE.url}/og-image.jpg`,
+        description: SITE.description,
         telephone: SITE.phoneE164,
         email: SITE.email,
-        areaServed: "LK",
-        availableLanguage: ["English", "Tamil", "Sinhala"],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Colombo",
+          addressRegion: SITE.region,
+          addressCountry: "LK",
+        },
+        areaServed: [
+          { "@type": "Country", name: SITE.country },
+          { "@type": "Place", name: "Worldwide" },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          telephone: SITE.phoneE164,
+          email: SITE.email,
+          areaServed: "LK",
+          availableLanguage: ["English", "Tamil", "Sinhala"],
+        },
+        sameAs: [...new Set([...Object.values(SITE.social), ...(profile ? [profile] : [])])],
+        knowsAbout: [
+          "Web Development",
+          "Web Application Development",
+          "Ecommerce Development",
+          "Mobile Application Development",
+          "ERP Systems Development",
+          "Custom Software Development",
+          "Artificial Intelligence Automation",
+          "WhatsApp AI Chatbot Development",
+          "WhatsApp Business Automation",
+          "Sinhala and Tamil AI Chatbots",
+          "Voice Note and Image Recognition Chatbots",
+          "Business Process Automation",
+          "Software Engineering",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "TwoStack software development services",
+          itemListElement: SERVICE_LINKS.map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: service.label,
+              url: `${SITE.url}${service.href}`,
+            },
+          })),
+        },
       },
-      sameAs: Object.values(SITE.social),
-      knowsAbout: [
-        "Web Development",
-        "Web Application Development",
-        "Ecommerce Development",
-        "Mobile Application Development",
-        "ERP Systems Development",
-        "Custom Software Development",
-        "Artificial Intelligence Automation",
-        "WhatsApp AI Chatbot Development",
-        "WhatsApp Business Automation",
-        "Sinhala and Tamil AI Chatbots",
-        "Voice Note and Image Recognition Chatbots",
-        "Business Process Automation",
-        "Software Engineering",
-      ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "TwoStack software development services",
-        itemListElement: SERVICE_LINKS.map((service) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: service.label,
-            url: `${SITE.url}${service.href}`,
-          },
-        })),
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        url: SITE.url,
+        name: SITE.name,
+        alternateName: SITE.alternateName,
+        publisher: { "@id": `${SITE.url}/#organization` },
+        inLanguage: SITE.language,
       },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE.url}/#website`,
-      url: SITE.url,
-      name: SITE.name,
-      publisher: { "@id": `${SITE.url}/#organization` },
-      inLanguage: SITE.language,
-    },
-  ],
-};
+    ],
+  };
+}
+
+// Keep the existing layout integration and stable entity identifiers.
+export const organizationGraph = createOrganizationGraph();
 
 export function serviceSchema(input: {
   name: string;
