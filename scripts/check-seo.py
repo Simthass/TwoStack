@@ -56,6 +56,13 @@ for url in urls:
     assert u.scheme + '://' + u.netloc == canonical_origin, url
     paths.add(u.path or '/')
 assert not any('pos-system-development' in p or '/studio' in p or 'whatsapp-ai-automation' in p for p in paths)
+def schema_nodes(value):
+    if isinstance(value, list):
+        for item in value: yield from schema_nodes(item)
+    elif isinstance(value, dict):
+        if '@graph' in value: yield from schema_nodes(value['@graph'])
+        else: yield value
+
 anchors, titles = set(), set()
 for path in sorted(paths):
     status, headers, html = fetch(path)
@@ -70,6 +77,15 @@ for path in sorted(paths):
     assert [url.rstrip('/') for url in canonicals] == [(canonical_origin + path).rstrip('/')], (path, canonicals)
     assert page.meta.get('og:url', '').rstrip('/') == (canonical_origin + path).rstrip('/'), (path, 'og:url')
     assert page.jsonld, (path, 'structured data')
+    assert 'noindex' not in headers.get('x-robots-tag', '').lower(), (path, 'noindex header')
+    if path.startswith('/services/'):
+        nodes = list(schema_nodes(page.jsonld))
+        services = [node for node in nodes if node.get('@type') == 'Service']
+        webpages = [node for node in nodes if node.get('@type') == 'WebPage']
+        assert len(services) == len(webpages) == 1, (path, 'service/page schema count')
+        assert services[0].get('mainEntityOfPage', {}).get('@id') == webpages[0].get('@id'), (path, 'service/page connection')
+        assert webpages[0].get('mainEntity', {}).get('@id') == services[0].get('@id'), (path, 'page/service connection')
+        assert any(href.startswith('/services/') and href != path for href in page.anchors), (path, 'related service links')
     anchors.update(page.anchors)
     print('PASS', path)
 for href in sorted(anchors):

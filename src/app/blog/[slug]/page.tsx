@@ -9,6 +9,7 @@ import ArticleBody from "@/components/blog/ArticleBody";
 import ArticleMedia from "@/components/blog/ArticleMedia";
 import { breadcrumbSchema, createMetadata, jsonLd } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { relatedArticles } from "@/lib/content-links";
 
 export function generateStaticParams() {
   return process.env.NEXT_SANITY_PROJECT_ID
@@ -63,9 +64,7 @@ export default async function ArticlePage({
   const article = await getPublishedArticle(slug);
   if (!article) notFound();
   const path = `/blog/${slug}`;
-  const related = (await getPublishedArticles())
-    .filter((item) => item.slug !== slug && item.category === article.category)
-    .slice(0, 2);
+  const related = relatedArticles(await getPublishedArticles(), article, 2);
   const schema = [
     breadcrumbSchema([
       { name: "Home", path: "/" },
@@ -84,11 +83,12 @@ export default async function ArticlePage({
       dateModified: articleDateTime(article.updatedAt ?? article.publishedAt),
       author: {
         "@type": article.author === "TwoStack team" ? "Organization" : "Person",
-        name: article.author,
+        name: article.author === "TwoStack team" ? SITE.name : article.author,
         ...(article.author === "TwoStack team"
-          ? { "@id": `${SITE.url}/#organization`, url: `${SITE.url}/about` }
-          : {}),
+          ? { "@id": `${SITE.url}/#organization`, url: SITE.url }
+          : article.authorDetails?.url ? { url: article.authorDetails.url } : {}),
       },
+      ...(article.sources?.length ? { citation: article.sources.map((source) => source.url) } : {}),
       publisher: { "@id": `${SITE.url}/#organization` },
       inLanguage: SITE.language,
     },
@@ -139,6 +139,24 @@ export default async function ArticlePage({
         <div className="mx-auto grid max-w-[1100px] gap-14 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_220px] lg:px-[35px] lg:py-24">
           <article className="min-w-0 max-w-[720px] font-inter text-[16px] leading-[1.85] text-black/75">
             <ArticleBody article={article} />
+            {!!article.sources?.length && (
+              <section className="mt-14 border-t border-black/10 pt-8" aria-labelledby="article-sources">
+                <h2 id="article-sources" className="font-satoshi text-2xl font-semibold text-black">Sources and references</h2>
+                <ul className="mt-4 list-disc space-y-2 pl-5">
+                  {article.sources.map((source) => (
+                    <li key={source.url}><a href={source.url} className="underline underline-offset-4">{source.title}</a></li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {article.authorDetails && (
+              <section className="mt-10 border-t border-black/10 pt-8" aria-labelledby="article-author">
+                <h2 id="article-author" className="font-satoshi text-2xl font-semibold text-black">About the author</h2>
+                <p className="mt-3 font-semibold text-black">{article.author}</p>
+                {article.authorDetails.bio && <p className="mt-2">{article.authorDetails.bio}</p>}
+                {article.authorDetails.url && <a href={article.authorDetails.url} className="mt-2 inline-block underline underline-offset-4">Author profile ↗</a>}
+              </section>
+            )}
             <div className="mt-16 border-t border-black/15 pt-7 text-sm text-black/55">
               This guide is for project planning. Requirements and costs depend
               on your business, integrations and delivery scope.

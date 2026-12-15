@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { SERVICE_LINKS, SITE } from "@/lib/site";
 
@@ -10,13 +9,18 @@ type MetadataInput = {
   image?: string;
 };
 
+/** Internal paths are authored by the application; use the same root URL everywhere. */
+export function canonicalUrl(path: string): string {
+  return `${SITE.url}${path === "" ? "/" : path}`;
+}
+
 export function createMetadata({
   title,
   description,
   path,
   image = "/og-image.jpg",
 }: MetadataInput): Metadata {
-  const canonical = `${SITE.url}${path}`;
+  const canonical = canonicalUrl(path);
 
   return {
     title,
@@ -190,7 +194,8 @@ export function serviceSchema(input: {
     "@id": `${SITE.url}${input.path}#service`,
     name: input.name,
     description: input.description,
-    url: `${SITE.url}${input.path}`,
+    url: canonicalUrl(input.path),
+    mainEntityOfPage: { "@id": `${canonicalUrl(input.path)}#webpage` },
     ...(input.serviceType ? { serviceType: input.serviceType } : {}),
     provider: { "@id": `${SITE.url}/#organization` },
     areaServed: [
@@ -226,16 +231,18 @@ export function webPageSchema(input: {
   description: string;
   path: string;
   type?: "WebPage" | "ContactPage" | "AboutPage";
+  mainEntityId?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": input.type ?? "WebPage",
-    "@id": `${SITE.url}${input.path || "/"}#webpage`,
-    url: `${SITE.url}${input.path}`,
+    "@id": `${canonicalUrl(input.path)}#webpage`,
+    url: canonicalUrl(input.path),
     name: input.name,
     description: input.description,
     isPartOf: { "@id": `${SITE.url}/#website` },
     about: { "@id": `${SITE.url}/#organization` },
+    ...(input.mainEntityId ? { mainEntity: { "@id": input.mainEntityId } } : {}),
     inLanguage: SITE.language,
   };
 }
@@ -250,7 +257,7 @@ export function breadcrumbSchema(
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${SITE.url}${item.path}`,
+      item: canonicalUrl(item.path),
     })),
   };
 }

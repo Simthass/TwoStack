@@ -7,11 +7,14 @@ import CtaFooter from "@/components/services/CtaFooter";
 import { Reveal } from "@/components/services/Reveal";
 import type { CaseStudy } from "@/lib/portfolio-data";
 import { CASE_STUDY_ORDER, CASE_STUDIES } from "@/lib/portfolio-data";
+import { servicesForStudy } from "@/lib/content-links";
 
 export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
   const related = CASE_STUDY_ORDER.filter((slug) => slug !== study.slug)
     .slice(0, 2)
     .map((slug) => CASE_STUDIES[slug]);
+
+  const services = servicesForStudy(study.slug);
 
   return (
     <>
@@ -238,6 +241,16 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
               <p className="mt-6 max-w-3xl font-inter text-base leading-7 text-white/58 sm:text-lg sm:leading-8">
                 {study.reviewNote}
               </p>
+              {services.length > 0 && (
+                <div className="mt-7 max-w-3xl border-t border-white/15 pt-5">
+                  <h2 className="font-satoshi text-xl font-semibold">Related development services</h2>
+                  <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+                    {services.map((service) => (
+                      <li key={service.href}><Link href={service.href} className="font-inter text-sm text-white/75 underline underline-offset-4 hover:text-white">{service.label} ↗</Link></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </Reveal>
           </div>
         </section>

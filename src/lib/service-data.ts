@@ -145,9 +145,9 @@ export const SERVICES: Record<string, ServicePageData> = {
     eyebrow: "Commerce systems / Sri Lanka",
     title:
       "Ecommerce Development in Sri Lanka, built for the sale and everything after it.",
-    metadataTitle: "Ecommerce Development in Sri Lanka",
+    metadataTitle: "Ecommerce Website Development in Sri Lanka",
     description:
-      "Ecommerce Development in Sri Lanka by TwoStack. Fast online stores with payments, stock, order tracking, automation and reports, all in one system.",
+      "Custom ecommerce website development in Sri Lanka: online stores with payment integrations, inventory, order management and reporting by TwoStack.",
     intro:
       "A good online store is more than a product page and a checkout button. We connect your storefront to stock levels, orders, payments, customer messages, delivery and the day-to-day admin work that keeps the store running.",
     problems: [
@@ -232,7 +232,7 @@ export const SERVICES: Record<string, ServicePageData> = {
     eyebrow: "Mobile products / Sri Lanka",
     title:
       "Mobile App Development in Sri Lanka, connected to the business behind the app.",
-    metadataTitle: "Mobile Application Development in Sri Lanka",
+    metadataTitle: "Mobile App Development in Sri Lanka",
     description:
       "Mobile App Development in Sri Lanka by TwoStack. Secure iOS and Android apps with logins, notifications, offline support and full backend systems.",
     intro:
@@ -413,11 +413,11 @@ export const SERVICES: Record<string, ServicePageData> = {
     eyebrow: "AI inside your software / Sri Lanka",
     title:
       "AI Software Automation in Sri Lanka, built into the tools your team already uses.",
-    metadataTitle: "AI Software Automation in Sri Lanka",
+    metadataTitle: "AI Automation in Sri Lanka",
     description:
-      "AI software automation in Sri Lanka by TwoStack. Add AI to your own systems: smart document search, task routing, automatic reports and workflow automation.",
+      "AI automation in Sri Lanka by TwoStack: custom AI assistants, document search, task routing, workflow automation and reporting for businesses.",
     intro:
-      "We add AI to the software your business already runs on, so repetitive work gets done for you. That can mean finding answers in your documents, sorting and routing tasks, or writing reports automatically. The AI itself is only one part. What makes it useful is the data it can see, the permissions it has, and how safely it connects to your systems.",
+      "AI automation uses artificial intelligence and software workflows to handle repetitive business tasks. TwoStack builds AI automation in Sri Lanka that connects to the software your business already runs on. That can mean finding answers in your documents, sorting and routing tasks, or writing reports automatically. The AI itself is only one part. What makes it useful is the data it can see, the permissions it has, and how safely it connects to your systems.",
     crossLink: {
       text: "Want an AI that chats with your customers on WhatsApp instead?",
       label: "See our WhatsApp AI chatbot",
@@ -525,7 +525,7 @@ export const SERVICES: Record<string, ServicePageData> = {
     description:
       "WhatsApp AI chatbot for Sri Lankan businesses. Replies 24/7 in Sinhala, Tamil, English, Singlish and Thanglish. Understands voice notes and product photos.",
     intro:
-      "We build a custom AI chatbot for your business WhatsApp number. It answers customer questions about your products, prices, stock and orders, day and night. It understands Sinhala, Tamil, English, Singlish and Thanglish, listens to voice notes, and can recognise a product from a photo your customer sends.",
+      "A WhatsApp AI chatbot automatically answers customer messages using approved business information. TwoStack builds custom chatbots for Sri Lankan businesses that connect to product, price, stock and order data. It understands Sinhala, Tamil, English, Singlish and Thanglish, listens to voice notes, and can recognise a product from a photo your customer sends.",
     crossLink: {
       text: "Want AI built into your own software instead?",
       label: "See AI software automation",

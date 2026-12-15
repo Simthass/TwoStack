@@ -12,8 +12,21 @@ export const post = defineType({
         ? true : "Use lowercase letters, numbers and single hyphens, up to 90 characters.";
     }) }),
     defineField({ name: "summary", title: "Summary", type: "text", rows: 3, group: "content", description: "A useful description of the article for readers and listing pages.", validation: (Rule) => Rule.required().min(40).max(300) }),
-    defineField({ name: "category", title: "Category", type: "string", group: "content", options: { list: ["Ecommerce", "Operations", "Product planning", "Web development", "Automation", "Case notes"] }, validation: (Rule) => Rule.required() }),
+    defineField({ name: "category", title: "Category", type: "string", group: "content", options: { list: ["Ecommerce", "Operations", "Product planning", "Web development", "Automation", "WhatsApp AI", "Case notes"] }, validation: (Rule) => Rule.required() }),
     defineField({ name: "authorName", title: "Author name", type: "string", group: "content", description: "Use a real contributor or the TwoStack team.", validation: (Rule) => Rule.required() }),
+    defineField({ name: "authorDetails", title: "Author details (optional)", type: "object", group: "content", description: "Use accurate details about the real author or team; do not invent credentials.", fields: [
+      defineField({ name: "bio", title: "Short author biography", type: "text", rows: 3, validation: (Rule) => Rule.max(500) }),
+      defineField({ name: "url", title: "Public author profile", type: "url", validation: (Rule) => Rule.uri({ scheme: ["https"] }) }),
+    ] }),
+    defineField({ name: "sources", title: "References and sources (optional)", type: "array", group: "content", description: "Add the primary sources actually used to write or verify the article.", of: [{ type: "object", fields: [
+      defineField({ name: "title", title: "Source title", type: "string", validation: (Rule) => Rule.required().max(200) }),
+      defineField({ name: "url", title: "Source URL", type: "url", validation: (Rule) => Rule.required().uri({ scheme: ["https"] }) }),
+    ] }] }),
+    defineField({ name: "contentUpdatedAt", title: "Substantive content update (optional)", type: "datetime", group: "content", description: "Set only when the published content has materially changed, not for formatting or metadata edits.", validation: (Rule) => Rule.custom((value, context) => {
+      if (!value) return true;
+      const published = context.document?.publishedAt;
+      return typeof published !== "string" || Date.parse(value) >= Date.parse(published) ? true : "Update date must not precede publication.";
+    }) }),
     defineField({ name: "publishedAt", title: "Publication date", type: "datetime", group: "content", initialValue: () => new Date().toISOString(), validation: (Rule) => Rule.required() }),
     defineField({ name: "coverImage", title: "Cover image", type: "image", group: "content", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Alternative text", type: "string", validation: (Rule) => Rule.required() }), defineField({ name: "caption", title: "Caption", type: "string" })] }),
     defineField({ name: "body", title: "Article body", type: "array", group: "content", of: [

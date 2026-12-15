@@ -2,14 +2,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/portfolio-data";
 
-const relevantWork: Record<string, readonly string[]> = {
-  "web-development": ["amazonshop-lk", "isports-cricket-store"],
-  "ecommerce-development": ["faux-fur-boa", "isports-cricket-store"],
-  "custom-software-development": ["faux-fur-boa", "amazonshop-lk"],
-};
+import { serviceStudySlugs } from "@/lib/content-links";
+import { SERVICE_SCOPING } from "@/lib/service-scoping";
 
 export default function ServiceEvidence({ slug }: { slug: string }) {
-  const studies = (relevantWork[slug] ?? []).map((key) => CASE_STUDIES[key]);
+  const studies = serviceStudySlugs(slug).map((key) => CASE_STUDIES[key]);
+  const scope = Object.hasOwn(SERVICE_SCOPING, slug) ? SERVICE_SCOPING[slug] : undefined;
   return (
     <section className="border-t border-black/10 bg-white px-5 py-16 sm:px-6 lg:px-[35px]">
       <div className="mx-auto max-w-[1100px]">
@@ -29,12 +27,11 @@ export default function ServiceEvidence({ slug }: { slug: string }) {
           </>
         )}
         <div className={studies.length ? "mt-14 border-t border-black/10 pt-10" : ""}>
-          <h2 className="font-satoshi text-3xl font-semibold text-black">How do we scope the cost and delivery?</h2>
+          <h2 className="font-satoshi text-3xl font-semibold text-black">{scope?.question ?? "How do we scope the cost and delivery?"}</h2>
           <p className="mt-5 max-w-3xl font-inter leading-7 text-black/65">
-            We quote for your requirements. Share the workflow you want to improve, the people who use it,
-            any existing software, and your target launch date. Include a budget range if you have one.
-            We can then discuss the scope, integrations, ongoing costs and a realistic delivery plan.
+            {scope?.answer ?? "We quote for your requirements, integrations and delivery scope."}
           </p>
+          {scope && <p className="mt-4 max-w-3xl font-inter leading-7 text-black/65">{scope.preparation}</p>}
           <Link href={`/contact?service=${encodeURIComponent(slug)}`} className="mt-7 inline-flex rounded-full bg-black px-6 py-3 font-inter text-sm text-white">Discuss your requirements <ArrowUpRight aria-hidden="true" size={16} className="inline-block" /></Link>
         </div>
       </div>

@@ -6,7 +6,6 @@ import {
   faqSchema,
   jsonLd,
   serviceSchema,
-  webPageSchema,
 } from "@/lib/seo";
 
 const service = SERVICES["whatsapp-ai-chatbot"];
@@ -22,11 +21,6 @@ export const metadata: Metadata = createMetadata({
 
 export default function Page() {
   const schema = [
-    webPageSchema({
-      name: title,
-      description: service.description,
-      path,
-    }),
     serviceSchema({
       name: service.metadataTitle,
       description: service.description,

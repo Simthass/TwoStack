@@ -11,6 +11,8 @@ export type Article = {
   summary: string;
   category: string;
   author: string;
+  authorDetails?: { bio?: string; url?: string };
+  sources?: readonly { title: string; url: string }[];
   publishedAt: string;
   updatedAt?: string;
   status: "draft" | "published";

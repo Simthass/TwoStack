@@ -1,5 +1,6 @@
 import type { Article } from "@/lib/blog";
 import { SERVICE_LINKS } from "@/lib/site";
+import { CASE_STUDY_ORDER } from "@/lib/portfolio-data";
 
 export const ARTICLE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -16,6 +17,17 @@ export function readingMinutes(body: Article["body"]): number {
   return Math.max(1, Math.ceil(text.trim().split(/\s+/u).filter(Boolean).length / 200));
 }
 
+/** Only public HTTPS URLs for editorial references and author profiles. */
+export function publicEditorialUrl(value: unknown): string | undefined {
+  if (typeof value !== "string" || !value.trim()) return undefined;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 // A missing marketing link must not silently remove a published article.
 export function normalizeArticle(item: Article): Article {
   const legacyLinks: Record<string, string> = {
@@ -25,14 +37,30 @@ export function normalizeArticle(item: Article): Article {
   const href = item.relatedService?.href;
   const canonicalHref = href && Object.hasOwn(legacyLinks, href) ? legacyLinks[href] : href;
   const service = SERVICE_LINKS.find((entry) => entry.href === canonicalHref);
+  const authorUrl = publicEditorialUrl(item.authorDetails?.url);
+  const bio = typeof item.authorDetails?.bio === "string" ? item.authorDetails.bio.trim() : undefined;
+  const sourceUrls = new Set<string>();
+  const sources = (Array.isArray(item.sources) ? item.sources : []).flatMap((source) => {
+    const url = publicEditorialUrl(source?.url);
+    const title = typeof source?.title === "string" ? source.title.trim() : "";
+    if (!url || !title || sourceUrls.has(url)) return [];
+    sourceUrls.add(url);
+    return [{ title, url }];
+  });
+  const updatedAt = typeof item.updatedAt === "string" &&
+    Number.isFinite(Date.parse(item.updatedAt)) && Date.parse(item.updatedAt) >= Date.parse(item.publishedAt)
+      ? item.updatedAt : undefined;
   return {
     ...item,
+    updatedAt,
+    authorDetails: bio || authorUrl ? { bio, url: authorUrl } : undefined,
+    sources,
     description: item.description?.trim() || item.summary,
     author: item.author?.trim() || "TwoStack team",
     relatedService: service
       ? { label: item.relatedService?.label?.trim() || service.label, href: service.href }
       : { label: "Explore our services", href: "/services" },
-    relatedCaseStudy: item.relatedCaseStudy?.label && /^\/portfolio\/[a-z0-9-]+$/.test(item.relatedCaseStudy.href)
+    relatedCaseStudy: item.relatedCaseStudy?.label && CASE_STUDY_ORDER.some((slug) => item.relatedCaseStudy?.href === `/portfolio/${slug}`)
       ? item.relatedCaseStudy : undefined,
     status: "published",
     sections: [],

@@ -26,9 +26,9 @@ export function sanityImageUrl(source: SanityImageSource) {
   return builder.image(source).url();
 }
 
-const query = `*[_type == "post" && defined(slug.current) && defined(title) && defined(publishedAt) && dateTime(publishedAt) <= dateTime(now())] | order(publishedAt desc) {
+const query = `*[_type == "post" && defined(slug.current) && defined(title) && defined(publishedAt) && dateTime(publishedAt) <= dateTime(now())] | order(publishedAt desc, _id asc) {
   "slug": slug.current, title, seoTitle, "description": coalesce(seoDescription, summary), summary, category,
-  "author": authorName, publishedAt, "updatedAt": _updatedAt, relatedService, relatedCaseStudy, coverImage, body
+  "author": authorName, authorDetails, sources, publishedAt, "updatedAt": contentUpdatedAt, relatedService, relatedCaseStudy, coverImage, body
 }`;
 
 export const getPublishedArticles = cache(async (): Promise<Article[]> => {
@@ -44,11 +44,17 @@ export const getPublishedArticles = cache(async (): Promise<Article[]> => {
     {},
     { next: { revalidate: 60 } },
   );
+  const seen = new Set<string>();
   return entries
     .filter((item) =>
       typeof item.slug === "string" && validArticleSlug(item.slug) &&
       item.title && item.body?.length && Number.isFinite(Date.parse(item.publishedAt)),
     )
+    .filter((item) => {
+      if (seen.has(item.slug)) return false;
+      seen.add(item.slug);
+      return true;
+    })
     .map(normalizeArticle);
 });
 

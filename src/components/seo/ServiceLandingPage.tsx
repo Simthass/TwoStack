@@ -6,9 +6,10 @@ import Grain from "@/components/Grain";
 import CtaFooter from "@/components/services/CtaFooter";
 import { Reveal } from "@/components/services/Reveal";
 import type { ServicePageData } from "@/lib/service-data";
-import { SERVICE_ORDER, SERVICES } from "@/lib/service-data";
+import { SERVICES } from "@/lib/service-data";
 import { getPublishedArticles } from "@/lib/sanity";
-import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { relatedServiceSlugs, serviceGuides } from "@/lib/content-links";
+import { breadcrumbSchema, canonicalUrl, jsonLd, webPageSchema } from "@/lib/seo";
 import ServiceEvidence from "@/components/seo/ServiceEvidence";
 import ChatDemo from "@/components/seo/ChatDemo";
 
@@ -19,7 +20,7 @@ export default async function ServiceLandingPage({
 }) {
   const related = (
     service.related ??
-    SERVICE_ORDER.filter((slug) => slug !== service.slug).slice(0, 3)
+    relatedServiceSlugs(service.slug)
   )
     .filter((slug) => slug !== service.slug && SERVICES[slug])
     .map((slug) => SERVICES[slug]);
@@ -30,15 +31,20 @@ export default async function ServiceLandingPage({
     { name: "Services", path: "/services" },
     { name: service.metadataTitle, path: `/services/${service.slug}` },
   ]);
-  const guides = (await getPublishedArticles()).filter(
-    (article) => article.relatedService.href === `/services/${service.slug}`,
-  );
+  const path = `/services/${service.slug}`;
+  const pageSchema = webPageSchema({
+    name: service.seoTitle ?? service.metadataTitle,
+    description: service.description,
+    path,
+    mainEntityId: `${canonicalUrl(path)}#service`,
+  });
+  const guides = serviceGuides(await getPublishedArticles(), service.slug);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd([breadcrumbs, pageSchema]) }}
       />
       <Grain />
       <Nav />
@@ -411,6 +417,7 @@ export default async function ServiceLandingPage({
                       {article.title}
                     </h3>
                     <span className="mt-5 block font-inter text-sm text-black/55">
+                      {article.summary && <span className="mb-3 block leading-6">{article.summary}</span>}
                       Read guide <ArrowUpRight aria-hidden="true" size={16} className="inline-block" />
                     </span>
                   </Link>
