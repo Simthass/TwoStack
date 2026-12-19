@@ -128,5 +128,5 @@ export function getArticle(slug: string) {
   return publishedArticles.find((article) => article.slug === slug);
 }
 
-export function articleDate(value: string) { return new Date(value).toLocaleDateString("en-LK", { dateStyle: "long", timeZone: "UTC" }); }
+export function articleDate(value: string) { return new Date(value).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" }); }
 export function articleDateTime(value: string) { return value.includes("T") ? value : `${value}T00:00:00+05:30`; }

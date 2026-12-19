@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "WhatsApp AI chatbot for businesses in Sri Lanka by TwoStack";
+  "WhatsApp business automation and AI chatbot development by TwoStack";
 
 export default function Image() {
   const languages = ["English", "සිංහල", "தமிழ்", "Singlish", "Thanglish"];
@@ -33,7 +33,7 @@ export default function Image() {
         >
           <span>TWOSTACK</span>
           <span style={{ color: "#aaaaaa", fontSize: 21 }}>
-            AI SERVICES · SRI LANKA
+            AI SERVICES · WORLDWIDE
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -78,7 +78,7 @@ export default function Image() {
           }}
         >
           <span>twostack.lk</span>
-          <span>COLOMBO, SRI LANKA</span>
+          <span>TWOSTACK · WORLDWIDE</span>
         </div>
       </div>
     ),

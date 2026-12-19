@@ -1,9 +1,8 @@
+import ActionArrow from "@/components/ActionArrow";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Grain from "@/components/Grain";
-import CtaFooter from "@/components/services/CtaFooter";
 import { Reveal } from "@/components/services/Reveal";
 import type { ServicePageData } from "@/lib/service-data";
 import { SERVICES } from "@/lib/service-data";
@@ -83,15 +82,15 @@ export default async function ServiceLandingPage({
                   <div className="mt-9 flex flex-wrap gap-3">
                     <Link
                       href={`/contact?service=${encodeURIComponent(service.slug)}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-inter text-sm font-medium text-black transition-all hover:-translate-y-0.5 hover:bg-white/90"
+                      className="ts-action"
                     >
-                      Discuss this project <ArrowUpRight aria-hidden="true" size={16} />
+                      Get a project quote <ActionArrow />
                     </Link>
                     <Link
                       href="/process"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-inter text-sm font-medium text-white transition-colors hover:border-white/45"
+                      className="ts-action ts-action--outline-light"
                     >
-                      See our process
+                      See our process <ActionArrow />
                     </Link>
                   </div>
                 </Reveal>
@@ -103,7 +102,7 @@ export default async function ServiceLandingPage({
                   aria-label="Problems this service solves"
                 >
                   <p className="font-inter text-[11px] uppercase tracking-[0.16em] text-white/35">
-                    When this becomes useful
+                    Problems we can help solve
                   </p>
                   <div className="mt-4 divide-y divide-white/10 border-b border-white/10">
                     {service.problems.map((problem, index) => (
@@ -159,10 +158,10 @@ export default async function ServiceLandingPage({
             <Reveal>
               <div className="grid grid-cols-1 gap-7 border-b border-black/10 pb-10 md:grid-cols-[.72fr_1.28fr] md:gap-14">
                 <p className="font-inter text-[12px] uppercase tracking-[0.16em] text-black/40">
-                  {num()} — Capability
+                  {num()} — What we build
                 </p>
                 <h2 className="font-satoshi text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-[#000000]">
-                  What TwoStack actually builds.
+                  What we build for your business.
                 </h2>
               </div>
             </Reveal>
@@ -258,9 +257,7 @@ export default async function ServiceLandingPage({
                     Built as one system, not separate pieces.
                   </h2>
                   <p className="mt-5 max-w-2xl font-inter text-base leading-7 text-black/55">
-                    The screens, the backend, the data and the integrations are
-                    all planned together. That&apos;s what makes it reliable
-                    long after launch.
+                    We plan the screens, data and connections together, so your software works as one system.
                   </p>
                 </div>
               </div>
@@ -322,11 +319,10 @@ export default async function ServiceLandingPage({
           <div className="mx-auto grid max-w-[1300px] grid-cols-1 gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
             <Reveal>
               <p className="font-inter text-[12px] uppercase tracking-[0.16em] text-white/35">
-                {num()} — Local operating context
+                {num()} — Built for your business
               </p>
               <h2 className="mt-5 font-satoshi text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-                Built in Colombo. Designed for the way the business actually
-                runs.
+                Built around your business. Ready for your market.
               </h2>
               <p className="mt-6 max-w-xl font-inter text-base leading-7 text-white/55">
                 {service.localNote}
@@ -360,7 +356,7 @@ export default async function ServiceLandingPage({
                 {num()} — Questions
               </p>
               <h2 className="mt-4 max-w-3xl font-satoshi text-[clamp(2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-[#000000]">
-                Answers before you reach out.
+                Frequently asked questions.
               </h2>
             </Reveal>
 
@@ -408,7 +404,7 @@ export default async function ServiceLandingPage({
                   <Link
                     key={article.slug}
                     href={`/blog/${article.slug}`}
-                    className="border border-black/10 bg-white p-6 hover:bg-black/5"
+                    className="group border border-black/10 bg-white p-6 hover:bg-black/5"
                   >
                     <span className="font-inter text-xs uppercase text-black/45">
                       {article.category}
@@ -418,7 +414,7 @@ export default async function ServiceLandingPage({
                     </h3>
                     <span className="mt-5 block font-inter text-sm text-black/55">
                       {article.summary && <span className="mb-3 block leading-6">{article.summary}</span>}
-                      Read guide <ArrowUpRight aria-hidden="true" size={16} className="inline-block" />
+                      <span className="ts-text-action">Read guide <ActionArrow /></span>
                     </span>
                   </Link>
                 ))}
@@ -433,17 +429,17 @@ export default async function ServiceLandingPage({
               <div className="flex flex-col justify-between gap-5 border-b border-black/10 pb-7 md:flex-row md:items-end">
                 <div>
                   <p className="font-inter text-[12px] uppercase tracking-[0.16em] text-black/40">
-                    Related capabilities
+                    Related services
                   </p>
                   <h2 className="mt-3 font-satoshi text-3xl font-semibold tracking-[-0.03em] text-[#000000]">
-                    The rest of the stack.
+                    Explore more of our services.
                   </h2>
                 </div>
                 <Link
                   href="/services"
-                  className="font-inter text-sm text-black/55 hover:text-black"
+                  className="ts-text-action font-inter text-sm text-black/55 hover:text-black"
                 >
-                  View all services <ArrowUpRight aria-hidden="true" size={16} className="inline-block" />
+                  View all services <ActionArrow />
                 </Link>
               </div>
             </Reveal>
@@ -460,8 +456,8 @@ export default async function ServiceLandingPage({
                   <h3 className="mt-4 font-satoshi text-2xl font-semibold leading-7 text-[#000000]">
                     {item.metadataTitle}
                   </h3>
-                  <span className="mt-6 inline-block font-inter text-sm text-black/45 transition-transform group-hover:translate-x-1">
-                    Explore →
+                  <span className="ts-text-action mt-6 inline-block font-inter text-sm text-black/45 transition-colors">
+                    Explore <ActionArrow />
                   </span>
                 </Link>
               ))}
@@ -469,7 +465,6 @@ export default async function ServiceLandingPage({
           </div>
         </section>
       </main>
-      <CtaFooter />
       <Footer />
     </>
   );

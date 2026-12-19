@@ -1,5 +1,7 @@
 "use client";
 
+import ActionArrow from "@/components/ActionArrow";
+import { HOME_HEADING } from "@/lib/site";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,8 +36,6 @@ const companies = [
 
 export default function HeroNew() {
   const sectionRef = useRef<HTMLElement>(null);
-  const whatsappLink =
-    "https://wa.me/94767732288?text=Hi%20TwoStack%2C%20I'd%20like%20to%20start%20building%20my%20project.";
 
   return (
     <section
@@ -76,7 +76,7 @@ export default function HeroNew() {
               ))}
             </div>
             <span className="font-inter text-white/30 text-[10px] sm:text-xs tracking-wide uppercase">
-              Enterprise Software Agency Sri Lanka
+              Web, ecommerce, mobile & AI development
             </span>
           </motion.div>
 
@@ -85,7 +85,7 @@ export default function HeroNew() {
             variants={fadeUp(0.4)}
             className="mt-0 w-full font-satoshi font-semibold text-white leading-[1.1] text-[36px] sm:text-[48px] md:text-[60px] lg:text-[72px]"
           >
-            AI-Powered Web, Mobile & Ecommerce Development in Sri Lanka.
+            {HOME_HEADING}
           </motion.h1>
 
           {/* Shortened, authoritative SEO paragraph */}
@@ -93,35 +93,25 @@ export default function HeroNew() {
             variants={fadeUp(0.65)}
             className="mt-6 font-inter text-white/50 leading-relaxed max-w-4xl text-sm sm:text-base md:text-lg"
           >
-            TwoStack builds custom mobile apps, fast websites, and smart online
-            stores.
-            <br className="hidden md:block" />
-            We build secure, reliable software that grows with your business.
+            We build custom web applications, ecommerce websites, mobile apps, ERP systems and AI automation. Connect your business tools, save time and serve customers better.
           </motion.p>
 
           <motion.div
             variants={fadeUp(0.9)}
             className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8"
           >
-            <motion.a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="group inline-flex items-center gap-2 bg-white text-black font-inter font-medium px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm transition-all duration-300 shadow-lg hover:shadow-xl hover:bg-[#25D366] hover:text-white"
+            <Link
+              href="/contact"
+              className="ts-action"
             >
-              START BUILDING
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </motion.a>
+              DISCUSS YOUR PROJECT <ActionArrow />
+            </Link>
 
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 bg-transparent border border-white/20 text-white font-inter font-medium px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm hover:border-white/50 transition-all duration-300"
+              className="ts-action ts-action--outline-light"
             >
-              EXPLORE SERVICES
+              EXPLORE SERVICES <ActionArrow />
             </Link>
           </motion.div>
         </motion.div>

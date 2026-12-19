@@ -1,38 +1,38 @@
-/** Visible, service-specific purchase guidance. No invented prices or delivery promises. */
+/** Service-specific cost guidance. No fixed prices or timelines without a project brief. */
 export const SERVICE_SCOPING: Record<string, { question: string; answer: string; preparation: string }> = {
   "web-development": {
-    question: "How much does website development cost in Sri Lanka?",
-    answer: "A website is quoted in LKR according to the number of page templates, content management, custom functionality and integrations. A brochure website and a secure customer portal require different budgets. Hosting, domain renewals and ongoing support should be considered separately.",
-    preparation: "Share your existing website, target customers, required pages, content, integrations and the enquiries or workflows you want the site to support.",
+    question: "How much does website development cost?",
+    answer: "The price depends on the number of pages, features and connections to other tools. A simple business website and a customer portal have different costs. Hosting, your domain and ongoing support also matter.",
+    preparation: "Tell us about your current website, customers, pages you need and what you want visitors to be able to do.",
   },
   "ecommerce-development": {
-    question: "How much does an ecommerce website cost in Sri Lanka?",
-    answer: "The cost depends on the catalogue, product variants, checkout, payment gateway, delivery rules and whether the store must connect to existing inventory or accounting software. Payment provider fees, hosting and ongoing catalogue maintenance are separate operating costs.",
-    preparation: "Share your product count, retail or wholesale pricing rules, payment and delivery requirements, returns workflow and current stock system.",
+    question: "How much does an ecommerce website cost?",
+    answer: "The price depends on your products, checkout, payment methods, delivery and connections to your stock or accounting tools. Hosting and payment provider fees are separate running costs.",
+    preparation: "Share your product count, pricing rules, payment and delivery needs, and current stock system.",
   },
   "mobile-development": {
-    question: "How much does mobile app development cost in Sri Lanka?",
-    answer: "App development is quoted according to the required iOS and Android features, user roles, backend, integrations, offline behaviour and testing. App store accounts, infrastructure and ongoing maintenance should also be budgeted for. Cross-platform development can be suitable when both platforms share similar requirements.",
-    preparation: "Describe who will use the app, their main tasks, target platforms, existing APIs, offline needs and any data or notification requirements.",
+    question: "How much does mobile app development cost?",
+    answer: "The price depends on the iOS and Android features you need, accounts, data, connections and testing. App store accounts, hosting and support may also have ongoing costs.",
+    preparation: "Tell us who will use your app, what they need to do, which devices it should support and whether it must work offline.",
   },
   "erp-systems-development": {
-    question: "How much does a custom ERP system cost in Sri Lanka?",
-    answer: "ERP cost depends on the modules, branches, users, approval rules, data migration and integrations required. A stock and POS rollout has a different scope from a system that also handles finance, payroll and procurement. A phased rollout can help validate stock and reporting before expanding.",
-    preparation: "List your branches, stock locations, current software, reports, staff permissions and the workflows that currently require duplicate data entry.",
+    question: "How much does a custom ERP system cost?",
+    answer: "The price depends on your business size, branches, staff, data and the parts of the ERP you need. Sales and stock tools cost differently from a system that also manages finance, payroll and purchasing.",
+    preparation: "Share your branches, current software, stock locations, reports and tasks that take too much time.",
   },
   "ai-automation": {
-    question: "How much does AI automation cost for a Sri Lankan business?",
-    answer: "AI automation is quoted around the workflow, data access, integrations, safeguards and testing required. Recurring costs can include model usage, hosting, third-party APIs and monitoring. Start with one measurable repetitive task and compare the operating cost against the staff time it saves before expanding.",
-    preparation: "Share the task frequency, approximate time spent, example inputs and outputs, software involved and which decisions must be approved by a person.",
+    question: "How much does AI automation cost for a business?",
+    answer: "The price depends on the tasks, data, software connections and testing needed. Ongoing costs may include AI usage, hosting and monitoring. We suggest starting with a repetitive task that is worth automating.",
+    preparation: "Show us a few examples of the task, how much time it takes and which decisions your team needs to approve.",
   },
   "whatsapp-ai-chatbot": {
-    question: "What affects the price of a WhatsApp AI chatbot in Sri Lanka?",
-    answer: "A WhatsApp chatbot quote depends on catalogue size, languages, order workflows, stock integrations and human handover. The implementation fee is separate from recurring hosting, AI processing and any applicable Meta messaging charges. The quote and ongoing costs depend on expected usage.",
-    preparation: "Share a sample catalogue, expected message volume, languages, existing order or stock system and examples of questions that should go to staff. Remove personal customer information from samples.",
+    question: "What affects the price of a WhatsApp AI chatbot?",
+    answer: "The price depends on your product count, languages, order process and software connections. Hosting, AI usage and any WhatsApp messaging fees may be separate ongoing costs.",
+    preparation: "Share a sample product list, estimated message volume, languages and common questions. Remove personal customer information from examples.",
   },
   "custom-software-development": {
-    question: "How much does custom software development cost in Sri Lanka?",
-    answer: "A custom software estimate depends on workflows, user roles, data migration, integrations, security and support. A scoped first release is usually easier to estimate than replacing every existing process at once. Agree on acceptance criteria, maintenance and code ownership before development.",
-    preparation: "Describe the current process, the most expensive manual steps, affected users, systems to integrate and the result the first release must deliver.",
+    question: "How much does custom software development cost?",
+    answer: "The price depends on the features, users, data, security, connections and support you need. We can start with the most important features and add more as your business grows.",
+    preparation: "Tell us how your team works today, what slows them down and what you want the new software to achieve.",
   },
 };

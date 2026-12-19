@@ -1,20 +1,20 @@
+import ActionArrow from "@/components/ActionArrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Grain from "@/components/Grain";
-import CtaFooter from "@/components/services/CtaFooter";
 import { Reveal } from "@/components/services/Reveal";
 import { CASE_STUDY_ORDER, CASE_STUDIES } from "@/lib/portfolio-data";
 import { createMetadata, jsonLd, webPageSchema } from "@/lib/seo";
 
 const path = "/portfolio";
 const description =
-  "See what TwoStack has built: wholesale ecommerce, retail platforms and admin systems delivered end-to-end for businesses in Sri Lanka and the UAE.";
+  "Explore TwoStack projects in wholesale and retail ecommerce, custom business software and online stores for clients in Sri Lanka and the UAE.";
 
 export const metadata: Metadata = createMetadata({
-  title: "Portfolio - Projects We've Built",
+  title: "Software Development Case Studies",
   description,
   path,
 });
@@ -50,13 +50,13 @@ export default function PortfolioPage() {
                 </p>
               </div>
               <h1 className="max-w-[900px] font-satoshi text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
-                Real systems, built end-to-end.
+                Software development case studies.
               </h1>
               <p className="mt-7 max-w-2xl font-inter text-base leading-7 text-white/58 sm:text-lg sm:leading-8">
                 A look at the ecommerce platforms and admin systems TwoStack has
                 designed and built - from the storefront customers see to the
                 authentication, inventory and operational tooling behind it.
-                Open a project for the full case study.
+                See how we built software for businesses in Sri Lanka and the UAE.
               </p>
             </Reveal>
           </div>
@@ -102,8 +102,8 @@ export default function PortfolioPage() {
                           </span>
                         ))}
                       </div>
-                      <span className="mt-4 inline-flex items-center gap-1.5 font-inter text-[13px] text-black/55 transition-transform group-hover:translate-x-1 group-hover:text-black">
-                        View case study →
+                      <span className="ts-text-action mt-4 inline-flex items-center gap-1.5 font-inter text-[13px] text-black/55 transition-colors group-hover:text-black">
+                        View case study <ActionArrow />
                       </span>
                     </Link>
                   </Reveal>
@@ -113,7 +113,6 @@ export default function PortfolioPage() {
           </div>
         </section>
       </main>
-      <CtaFooter />
       <Footer />
     </>
   );

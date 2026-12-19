@@ -1,3 +1,4 @@
+import ActionArrow from "@/components/ActionArrow";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
@@ -9,15 +10,15 @@ import WhatYouGetSection from "@/components/WhatYouGetSection";
 import FAQSection from "@/components/FAQSection";
 import ProcessSection from "@/components/ProcessSection";
 import Footer from "@/components/Footer";
-import { jsonLd } from "@/lib/seo";
+import { createMetadata, jsonLd, webPageSchema } from "@/lib/seo";
+import { HOME_TITLE, SITE } from "@/lib/site";
 import { FAQS } from "@/lib/faq-data";
 import { getPublishedArticles } from "@/lib/sanity";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
+  ...createMetadata({ title: HOME_TITLE, description: SITE.description, path: "/" }),
+  title: { absolute: `${HOME_TITLE} | ${SITE.name}` },
 };
 
 /* ------------------------------------------------------------------ */
@@ -51,9 +52,7 @@ export default async function Home() {
         <ServicesMarquee />
 
         {/* What You Get Section */}
-        <section id="what-you-get">
-          <WhatYouGetSection />
-        </section>
+        <WhatYouGetSection />
 
         <FAQSection />
 
@@ -65,20 +64,20 @@ export default async function Home() {
             <div className="flex flex-col justify-between gap-5 border-b border-black/10 pb-7 md:flex-row md:items-end">
               <div>
                 <p className="font-inter text-xs uppercase tracking-[0.16em] text-black/45">
-                  From the agency
+                  Our blog
                 </p>
                 <h2
                   id="insights-heading"
                   className="mt-4 font-satoshi text-3xl font-semibold md:text-5xl"
                 >
-                  Useful thinking before the build.
+                  Guides to help you choose the right software.
                 </h2>
               </div>
               <Link
                 href="/blog"
-                className="font-inter text-sm underline underline-offset-4"
+                className="ts-text-action font-inter text-sm underline underline-offset-4"
               >
-                All insights ↗
+                All insights <ActionArrow />
               </Link>
             </div>
             <div className="grid gap-5 pt-7 md:grid-cols-3">
@@ -94,8 +93,8 @@ export default async function Home() {
                   <h3 className="mt-7 font-satoshi text-2xl font-semibold leading-tight">
                     {article.title}
                   </h3>
-                  <span className="mt-auto pt-6 font-inter text-sm text-black/55 group-hover:text-black">
-                    Read article ↗
+                  <span className="ts-text-action mt-auto pt-6 font-inter text-sm text-black/55 group-hover:text-black">
+                    Read article <ActionArrow />
                   </span>
                 </Link>
               ))}
@@ -115,7 +114,7 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLd(faqSchema),
+          __html: jsonLd([faqSchema, webPageSchema({ name: `${HOME_TITLE} | ${SITE.name}`, description: SITE.description, path: "/" })]),
         }}
       />
     </>

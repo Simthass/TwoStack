@@ -1,3 +1,4 @@
+import ActionArrow from "@/components/ActionArrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
@@ -5,9 +6,9 @@ import Footer from "@/components/Footer";
 import { createMetadata, jsonLd, webPageSchema } from "@/lib/seo";
 
 const description =
-  "Learn how TwoStack, a small software agency in Colombo, Sri Lanka, connects websites, applications, automation and business operations.";
+  "Meet TwoStack, a software development agency in Colombo, Sri Lanka, building websites, apps and AI tools for businesses worldwide.";
 export const metadata: Metadata = createMetadata({
-  title: "About our software agency in Colombo",
+  title: "About Our Software Development Agency",
   description,
   path: "/about",
 });
@@ -36,12 +37,10 @@ export default function AboutPage() {
               About
             </p>
             <h1 className="mt-8 max-w-5xl font-satoshi text-[clamp(3rem,7vw,6rem)] font-semibold leading-[1.02] tracking-tight">
-              Software that fits the way your business works.
+              A software development agency for businesses worldwide.
             </h1>
             <p className="mt-8 max-w-2xl font-inter text-lg leading-8 text-white/65">
-              TwoStack is a small, remote software agency based in Colombo, Sri
-              Lanka. We work with businesses that need their digital presence
-              and day-to-day operations to function together.
+              TwoStack is an independent software development agency based in Colombo, Sri Lanka. We help businesses worldwide build websites, apps and software that make daily work easier.
             </p>
           </div>
         </header>
@@ -54,16 +53,10 @@ export default function AboutPage() {
               Understand the work. Build the right system. Keep improving it.
             </h2>
             <p className="mt-8 font-inter text-base leading-8 text-black/65">
-              A website may bring in a customer, but the enquiry, order, payment
-              and follow-up still need to move through the business. We map
-              those steps before choosing screens or technology. Our work covers
-              web and mobile products, ecommerce, internal tools and automation
-              where they solve a real operating problem.
+              A website may bring in a customer, but your team still needs to handle orders, payments and follow-ups. We understand those steps first, then build the websites, apps and tools that solve the problem.
             </p>
             <p className="mt-5 font-inter text-base leading-8 text-black/65">
-              Our team brings together client discovery and delivery. We explain
-              scope, assumptions and trade-offs plainly, and document the work
-              so a client can make informed decisions throughout a project.
+              We agree on what to build, how much it will cost and how we will keep in touch. You see progress as we work, and we explain your options in plain language.
             </p>
           </div>
         </section>
@@ -80,18 +73,18 @@ export default function AboutPage() {
             <div>
               <p className="font-inter text-xs uppercase text-black/45">Work</p>
               <h3 className="mt-3 font-satoshi text-2xl font-semibold">
-                Local and remote projects
+                Worldwide, online and locally
               </h3>
             </div>
             <div>
               <p className="font-inter text-xs uppercase text-black/45">
-                See the evidence
+                Our projects
               </p>
               <Link
                 href="/portfolio"
-                className="mt-3 block font-satoshi text-2xl font-semibold underline underline-offset-4"
+                className="ts-text-action mt-3 block font-satoshi text-2xl font-semibold underline underline-offset-4"
               >
-                Explore our work ↗
+                Explore our work <ActionArrow />
               </Link>
             </div>
           </div>
@@ -103,9 +96,9 @@ export default function AboutPage() {
             </h2>
             <Link
               href="/contact"
-              className="w-fit rounded-full bg-black px-7 py-3 font-inter text-sm text-white"
+              className="ts-action ts-action--dark"
             >
-              Start a conversation ↗
+              Start a conversation <ActionArrow />
             </Link>
           </div>
         </div>

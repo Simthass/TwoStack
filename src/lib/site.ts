@@ -1,10 +1,13 @@
 
+export const HOME_TITLE = "AI-Powered Software Development Agency";
+export const HOME_HEADING = "AI-Powered Web, Mobile & Ecommerce Development for Businesses Worldwide.";
+
 export const SITE = {
   name: "TwoStack",
   alternateName: "TwoStack.lk",
   url: "https://twostack.lk",
-  locale: "en_LK",
-  language: "en-LK",
+  locale: "en_GB",
+  language: "en",
   email: "twostacklk@gmail.com",
   phoneDisplay: "+94 76 773 2288",
   phoneE164: "+94767732288",
@@ -13,7 +16,7 @@ export const SITE = {
   region: "Western Province",
   country: "Sri Lanka",
   description:
-    "TwoStack is a software development studio in Colombo, Sri Lanka building high-performance web applications, ecommerce systems, mobile apps, ERP platforms, custom software, AI automation and WhatsApp AI chatbots.",
+    "TwoStack is a custom software development agency. We build web apps, ecommerce, mobile apps, ERP and AI automation for businesses worldwide from Sri Lanka.",
   social: {
     linkedin: "https://www.linkedin.com/company/twostack-lk",
     facebook: "https://www.facebook.com/twostack.lk",
@@ -25,39 +28,39 @@ export const SERVICE_LINKS = [
   {
     label: "Web Development",
     href: "/services/web-development",
-    short: "High-performance websites and web applications.",
+    short: "Fast websites, custom web apps and online tools for your customers and team.",
   },
   {
     label: "Ecommerce Development",
     href: "/services/ecommerce-development",
-    short: "Custom ecommerce storefronts, operations and payments.",
+    short: "Online stores for wholesale and retail, with checkout, stock and order management.",
   },
   {
     label: "Mobile App Development",
     href: "/services/mobile-development",
-    short: "iOS and Android applications connected to real business systems.",
+    short: "iOS and Android apps that connect to your business tools.",
   },
   {
     label: "ERP Systems Development",
     href: "/services/erp-systems-development",
     short:
-      "POS, inventory, finance, HR and other ERP modules, connected in one system.",
+      "Manage sales, stock, finance, staff and reports in one ERP system.",
   },
   {
     label: "AI Software Automation",
     href: "/services/ai-automation",
-    short: "AI inside your software: document search, workflows and reports.",
+    short: "Save time with AI assistants, document search and automatic tasks.",
   },
   {
     label: "WhatsApp AI Chatbot",
     href: "/services/whatsapp-ai-chatbot",
     short:
-      "A custom AI chatbot that replies on WhatsApp in Sinhala, Tamil and English, and understands voice notes and product photos.",
+      "Answer customer questions, check products and handle orders in multiple languages and voice notes.",
   },
   {
     label: "Custom Software Development",
     href: "/services/custom-software-development",
-    short: "Purpose-built portals, dashboards and operational software.",
+    short: "Custom tools, dashboards and software that fit your business.",
   },
 ] as const;
 

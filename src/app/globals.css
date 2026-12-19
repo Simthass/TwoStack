@@ -18,12 +18,209 @@ body {
 }
 
 /* Visible keyboard focus without changing mouse interactions. */
-:focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Shared CTA system, based on the original footer's Get in Touch button.
+   Light/dark variants are the same button adjusted to the surrounding surface. */
+.ts-action {
+  --action-bg: #fff;
+  --action-text: #000;
+  --action-border: #fff;
+  --action-hover-bg: #000;
+  --action-hover-text: #fff;
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  border: 1px solid var(--action-border);
+  border-radius: 999px;
+  background: var(--action-bg);
+  color: var(--action-text);
+  padding: 11px 23px;
+  font-family: var(--font-satoshi-loaded), Arial, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .28s ease, background-color .28s ease, color .28s ease, border-color .28s ease;
+}
+
+.ts-action--dark {
+  --action-bg: #000;
+  --action-text: #fff;
+  --action-border: #000;
+  --action-hover-bg: #fff;
+  --action-hover-text: #000;
+}
+
+.ts-action--outline-light {
+  --action-bg: transparent;
+  --action-text: #fff;
+  --action-border: #fff;
+  --action-hover-bg: #fff;
+  --action-hover-text: #000;
+}
+
+.ts-action--outline-dark {
+  --action-bg: transparent;
+  --action-text: #000;
+  --action-border: #000;
+  --action-hover-bg: #000;
+  --action-hover-text: #fff;
+}
+
+.ts-action-arrow {
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  transform: rotate(0deg);
+  transition: transform .28s cubic-bezier(.2, .75, .25, 1);
+}
+
+.ts-action:not(:disabled):hover,
+.ts-action:not(:disabled):focus-visible {
+  background: var(--action-hover-bg);
+  color: var(--action-hover-text);
+  transform: translateY(-2px);
+}
+
+.ts-action:not(:disabled):hover .ts-action-arrow,
+.ts-action:not(:disabled):focus-visible .ts-action-arrow,
+.ts-text-action:hover .ts-action-arrow,
+.ts-text-action:focus-visible .ts-action-arrow,
+.group:hover .ts-text-action .ts-action-arrow,
+.group:focus-visible .ts-text-action .ts-action-arrow {
+  transform: translate(2px, -2px) rotate(-45deg);
+}
+
+.ts-action:focus-visible,
+.ts-text-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.ts-action:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.ts-action--compact {
+  min-height: 40px;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.ts-action--compact .ts-action-arrow,
+.ts-text-action .ts-action-arrow {
+  width: 18px;
+  height: 18px;
+}
+
+.ts-action--icon {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+
+.ts-action--icon .ts-action-arrow {
+  display: none;
+}
+
+.ts-action--mobile {
+  display: inline-flex;
+}
+
+.ts-action--desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ts-action--mobile {
+    display: none;
+  }
+
+  .ts-action--desktop {
+    display: inline-flex;
+  }
+}
+
+.ts-text-action .ts-action-arrow {
+  margin-inline-start: .2em;
+}
+
+.ts-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 1px solid #000;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--font-inter-loaded), sans-serif;
+  font-size: 13px;
+  color: #000;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color .28s ease, color .28s ease, transform .28s ease;
+}
+
+.ts-filter[aria-pressed="true"],
+.ts-filter:hover {
+  color: #fff;
+  background: #000;
+}
+
+.ts-filter[aria-pressed="true"]:hover {
+  color: #000;
+  background: #fff;
+}
+
+.ts-filter:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ts-action,
+  .ts-action-arrow,
+  .ts-filter {
+    transition: none;
+  }
+
+  .ts-action:hover,
+  .ts-action:focus-visible,
+  .ts-action:hover .ts-action-arrow,
+  .ts-action:focus-visible .ts-action-arrow,
+  .ts-text-action:hover .ts-action-arrow,
+  .ts-text-action:focus-visible .ts-action-arrow,
+  .group:hover .ts-text-action .ts-action-arrow,
+  .group:focus-visible .ts-text-action .ts-action-arrow {
+    transform: none;
   }
 }

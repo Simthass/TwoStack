@@ -1,5 +1,6 @@
 "use client";
 
+import ActionArrow from "@/components/ActionArrow";
 import { useMemo, useState } from "react";
 import { SERVICE_LINKS, SITE } from "@/lib/site";
 import { track } from "@/lib/analytics";
@@ -126,7 +127,7 @@ export default function ContactForm({ initialService }: { initialService?: strin
           label="Phone / WhatsApp"
           type="tel"
           value={form.phone}
-          placeholder="+94 ..."
+          placeholder="+ country code and number"
           onChange={(value) => setForm((current) => ({ ...current, phone: value }))}
         />
         <ContactInput
@@ -151,11 +152,7 @@ export default function ContactForm({ initialService }: { initialService?: strin
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleService(service.href)}
-                className={`rounded-full border px-4 py-2 font-inter text-xs transition-colors ${
-                  active
-                    ? "border-black bg-black text-white"
-                    : "border-black/15 text-black/55 hover:border-black/35"
-                }`}
+                className="ts-filter"
               >
                 {service.label}
               </button>
@@ -176,7 +173,7 @@ export default function ContactForm({ initialService }: { initialService?: strin
           maxLength={4000}
           value={form.message}
           onChange={(e) => setForm((current) => ({ ...current, message: e.target.value }))}
-          placeholder="Tell us what is happening today, what is slowing the business down, and what a successful outcome would look like."
+          placeholder="Tell us what you need, who will use it, your budget and when you would like to launch."
           className="mt-4 w-full resize-y bg-transparent font-inter text-base leading-7 text-black outline-none placeholder:text-black/22"
         />
       </label>
@@ -188,9 +185,9 @@ export default function ContactForm({ initialService }: { initialService?: strin
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 py-3 font-inter text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
+          className="ts-action ts-action--dark"
         >
-          {isSubmitting ? "Sending…" : "Send project brief ↗"}
+          {isSubmitting ? "Sending…" : "Send project brief"} <ActionArrow />
         </button>
       </div>
       <p role="status" aria-live="polite" className="mt-4 font-inter text-sm text-black/70">{status}</p>

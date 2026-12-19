@@ -9,10 +9,10 @@ import { createMetadata, jsonLd, webPageSchema } from "@/lib/seo";
 
 const path = "/contact";
 const description =
-  "Contact TwoStack in Colombo, Sri Lanka for web development, ecommerce, mobile apps, ERP systems, AI automation, WhatsApp AI chatbots and custom software projects.";
+  "Talk to TwoStack about your website, mobile app, online store, ERP or AI project. We work with clients worldwide from Sri Lanka.";
 
 export const metadata: Metadata = createMetadata({
-  title: "Contact TwoStack — Software Development Sri Lanka",
+  title: "Contact TwoStack for Software Development",
   description,
   path,
 });
@@ -44,16 +44,13 @@ export default async function ContactPage({ searchParams }: {
           <div className="mx-auto max-w-[1300px]">
             <Reveal>
               <p className="font-inter text-[12px] uppercase tracking-[0.16em] text-white/35">
-                Colombo / Sri Lanka / Worldwide
+                Work with us from anywhere
               </p>
               <h1 className="mt-5 max-w-5xl font-satoshi text-[clamp(2.8rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
-                Bring the problem. We’ll work out what is worth building.
+                Contact our software development team.
               </h1>
               <p className="mt-7 max-w-2xl font-inter text-base leading-7 text-white/56 sm:text-lg sm:leading-8">
-                Tell us where the business is losing time, visibility or
-                customers. We will use that context to decide whether the answer
-                is a website, application, automation layer, ERP platform or
-                something smaller.
+                Tell us what your business needs or what you want to improve. We’ll help you decide whether a website, app, AI tool or another software solution is right for you.
               </p>
             </Reveal>
           </div>
@@ -101,9 +98,7 @@ export default async function ContactPage({ searchParams }: {
                   </div>
                 </div>
                 <p className="mt-6 max-w-sm font-inter text-sm leading-6 text-black/45">
-                  TwoStack works with businesses in Sri Lanka and remote clients
-                  worldwide. Project communication can be handled online from
-                  discovery through launch.
+                  We work with clients worldwide, including Sri Lanka. Tell us your country, time zone and when you are available to meet. We can plan, build and launch your project together online.
                 </p>
               </div>
             </Reveal>
@@ -115,7 +110,7 @@ export default async function ContactPage({ searchParams }: {
                     Project brief
                   </p>
                   <h2 className="mt-3 font-satoshi text-[clamp(2rem,5vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-black">
-                    Enough context for a useful first conversation.
+                    Tell us about your project.
                   </h2>
                 </div>
                 <ContactForm initialService={initialService} />

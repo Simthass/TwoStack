@@ -1,5 +1,5 @@
+import ActionArrow from "@/components/ActionArrow";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/portfolio-data";
 
 import { serviceStudySlugs } from "@/lib/content-links";
@@ -14,25 +14,25 @@ export default function ServiceEvidence({ slug }: { slug: string }) {
         {studies.length > 0 && (
           <>
             <h2 className="font-satoshi text-3xl font-semibold text-black">See the work behind this service.</h2>
-            <p className="mt-4 font-inter leading-7 text-black/65">Explore the requirements, implementation and delivery stage documented in these case studies.</p>
+            <p className="mt-4 font-inter leading-7 text-black/65">See what our clients needed and how we built their solutions.</p>
             <div className="mt-7 grid gap-5 md:grid-cols-2">
               {studies.map((study) => (
-                <Link key={study.slug} href={`/portfolio/${study.slug}`} className="border border-black/15 p-6 hover:bg-black/5">
+                <Link key={study.slug} href={`/portfolio/${study.slug}`} className="group border border-black/15 p-6 hover:bg-black/5">
                   <h3 className="font-satoshi text-xl font-semibold text-black">{study.name}</h3>
                   <p className="mt-3 font-inter text-sm leading-6 text-black/65">{study.shortDescription}</p>
-                  <span className="mt-5 block font-inter text-sm underline underline-offset-4">Read case study <ArrowUpRight aria-hidden="true" size={16} className="inline-block" /></span>
+                  <span className="ts-text-action mt-5 block font-inter text-sm underline underline-offset-4">Read case study <ActionArrow /></span>
                 </Link>
               ))}
             </div>
           </>
         )}
         <div className={studies.length ? "mt-14 border-t border-black/10 pt-10" : ""}>
-          <h2 className="font-satoshi text-3xl font-semibold text-black">{scope?.question ?? "How do we scope the cost and delivery?"}</h2>
+          <h2 className="font-satoshi text-3xl font-semibold text-black">{scope?.question ?? "How much does development cost?"}</h2>
           <p className="mt-5 max-w-3xl font-inter leading-7 text-black/65">
-            {scope?.answer ?? "We quote for your requirements, integrations and delivery scope."}
+            {scope?.answer ?? "We give you a quote based on the features and connections your business needs."}
           </p>
           {scope && <p className="mt-4 max-w-3xl font-inter leading-7 text-black/65">{scope.preparation}</p>}
-          <Link href={`/contact?service=${encodeURIComponent(slug)}`} className="mt-7 inline-flex rounded-full bg-black px-6 py-3 font-inter text-sm text-white">Discuss your requirements <ArrowUpRight aria-hidden="true" size={16} className="inline-block" /></Link>
+          <Link href={`/contact?service=${encodeURIComponent(slug)}`} className="ts-action ts-action--dark mt-7">Discuss your requirements <ActionArrow /></Link>
         </div>
       </div>
     </section>

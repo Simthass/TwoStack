@@ -48,15 +48,11 @@ export default function BlogGrid({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActive(tab)}
-                  className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-inter text-sm transition-colors ${
-                    isActive
-                      ? "border-black bg-black text-white"
-                      : "border-black/15 text-black/70 hover:border-black hover:text-black"
-                  }`}
+                  className="ts-filter shrink-0"
                 >
                   {tab}
                   <span
-                    className={`text-xs ${isActive ? "text-white/60" : "text-black/40"}`}
+                    className="text-xs opacity-65"
                   >
                     {counts[tab] ?? 0}
                   </span>

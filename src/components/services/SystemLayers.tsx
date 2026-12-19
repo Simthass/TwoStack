@@ -8,10 +8,10 @@ import { useRef } from "react";
 const layers = [
   {
     code: "01",
-    name: "Presence",
+    name: "Websites & apps",
     tagline: "Where people find you and act.",
     description:
-      "The front end of the business - built to convert, not just to exist. Fast, on-brand, and built to plug straight into the automation and intelligence layers behind it.",
+      "Fast websites and apps that help customers find you and use your services. They connect to the tools your team uses every day.",
     items: [
       {
         k: "Marketing website",
@@ -36,7 +36,7 @@ const layers = [
     name: "Automation",
     tagline: "The work that used to sit with a person.",
     description:
-      "Every enquiry answered, every lead qualified, every order tracked - without someone on your team doing it by hand at 11pm.",
+      "Answer common enquiries, track orders and handle repetitive tasks automatically where it makes sense.",
     items: [
       {
         k: "WhatsApp AI assistant",
@@ -51,17 +51,17 @@ const layers = [
         v: "Payment due dates, abandoned enquiries, appointment reminders - sent without anyone having to remember.",
       },
       {
-        k: "System-to-system sync",
+        k: "Connected business tools",
         v: "Your website, CRM, payments and calendar talk to each other, so nothing gets re-typed twice.",
       },
     ],
   },
   {
     code: "03",
-    name: "Intelligence",
+    name: "Reports & insights",
     tagline: "What's actually happening, at a glance.",
     description:
-      "The layer that turns everything the first two are doing into a clear picture - so decisions stop being guesses.",
+      "See what is happening across your business with useful reports and insights.",
     items: [
       {
         k: "Dashboards",

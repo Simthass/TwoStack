@@ -1,3 +1,4 @@
+import ActionArrow from "@/components/ActionArrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
@@ -9,9 +10,9 @@ import BlogGrid from "@/components/blog/BlogGrid";
 import { createMetadata, jsonLd, webPageSchema } from "@/lib/seo";
 
 const description =
-  "Practical guides from TwoStack on ecommerce, mobile apps, operations software and digital systems for growing businesses.";
+  "Practical guides to websites, ecommerce, mobile apps, ERP, AI automation and planning software projects.";
 export const metadata: Metadata = createMetadata({
-  title: "Insights on building better business software",
+  title: "Software Development & Automation Insights",
   description,
   path: "/blog",
 });
@@ -65,11 +66,9 @@ export default async function BlogPage() {
           <p className="mt-3 line-clamp-3 font-inter text-sm leading-7 text-black/60">
             {article.summary}
           </p>
-          <span className="mt-auto inline-flex items-center gap-2 pt-6 font-inter text-sm font-medium">
+          <span className="ts-text-action mt-auto inline-flex items-center gap-2 pt-6 font-inter text-sm font-medium">
             Read article
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              ↗
-            </span>
+            <ActionArrow />
           </span>
         </div>
       </Link>
@@ -100,12 +99,12 @@ export default async function BlogPage() {
                 Insights
               </p>
               <h1 className="mt-7 font-satoshi text-[clamp(3rem,7vw,6rem)] font-semibold leading-[0.98] tracking-tight">
-                Better questions lead to better systems.
+                Software development & AI automation insights.
               </h1>
             </div>
             <div className="lg:col-span-4">
               <p className="font-inter text-base leading-8 text-white/65">
-                Practical thinking on ecommerce, software and operations.
+                Simple guides to ecommerce, software and running your business.
                 Written to help you make clearer decisions before starting a
                 project.
               </p>
@@ -161,11 +160,9 @@ export default async function BlogPage() {
                   >
                     {articleDate(featured.publishedAt)}
                   </time>
-                  <span className="inline-flex items-center gap-2 font-medium">
+                  <span className="ts-text-action inline-flex items-center gap-2 font-medium">
                     Read article
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">
-                      ↗
-                    </span>
+                    <ActionArrow />
                   </span>
                 </div>
               </div>
@@ -187,13 +184,13 @@ export default async function BlogPage() {
         <div className="bg-black px-6 py-20 text-white lg:px-[35px]">
           <div className="mx-auto flex max-w-[1300px] flex-col justify-between gap-8 md:flex-row md:items-center">
             <p className="max-w-xl font-satoshi text-[clamp(1.8rem,3.5vw,2.75rem)] font-semibold leading-[1.05] tracking-tight">
-              Have a project to scope?
+              Have a project in mind?
             </p>
             <Link
               href="/contact"
-              className="w-fit rounded-full bg-white px-7 py-3 font-inter text-sm font-medium text-black transition-transform hover:-translate-y-0.5"
+              className="ts-action"
             >
-              Talk to TwoStack ↗
+              Talk to TwoStack <ActionArrow />
             </Link>
           </div>
         </div>

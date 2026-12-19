@@ -2,13 +2,12 @@
 
 "use client";
 
+import ActionArrow from "@/components/ActionArrow";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import SystemStack from "./SystemStack";
 
 export default function Hero() {
-  // WhatsApp link with pre-filled message
-  const whatsappLink =
-    "https://wa.me/94767732288?text=Hi%20TwoStack%2C%20I'd%20like%20to%20chat%20about%20my%20project.";
 
   return (
     <section className="w-full bg-[#000000] pt-[clamp(100px,15vw,160px)] pb-[clamp(48px,6vw,80px)] border-b border-white/10 px-6 lg:px-[35px]">
@@ -34,7 +33,7 @@ export default function Hero() {
               className="font-satoshi font-bold text-white leading-[1.05]"
               style={{ fontSize: "clamp(2.25rem, 4.5vw, 4rem)" }}
             >
-              Software development services in Sri Lanka.
+              Software development services for your business.
             </motion.h1>
             <motion.p
               initial={false}
@@ -46,10 +45,7 @@ export default function Hero() {
               }}
               className="mt-5 font-inter text-white/60 text-[15px] md:text-base leading-relaxed max-w-[54ch]"
             >
-              A website gets you noticed. Automation keeps you fast.
-              Intelligence keeps you sharp. Most agencies build you one of these
-              and leave the rest to you. TwoStack builds all three, wired
-              together, as one system.
+              Build websites, mobile apps, online stores, ERP systems and AI tools that work together. We connect the software your customers use with the tools your team needs.
             </motion.p>
             <motion.p
               initial={false}
@@ -61,9 +57,7 @@ export default function Hero() {
               }}
               className="mt-4 font-inter text-white/60 text-[15px] md:text-base leading-relaxed max-w-[54ch]"
             >
-              We work with businesses that are done running on spreadsheets,
-              missed WhatsApp messages and a website nobody&apos;s touched since
-              launch.
+              Whether you need something new or want to improve an existing system, we start with your goals and help you choose the right solution.
             </motion.p>
 
             <motion.div
@@ -76,21 +70,17 @@ export default function Hero() {
               }}
               className="mt-8 flex flex-wrap gap-3"
             >
-              <motion.a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 rounded-full bg-white text-[#000000] px-7 py-3.5 text-sm font-inter font-medium transition-all duration-300 hover:bg-[#25D366] hover:text-white hover:shadow-lg"
+              <Link
+                href="/contact"
+                className="ts-action"
               >
-                Message on WhatsApp <span className="text-base">↗</span>
-              </motion.a>
+                Request a project estimate <ActionArrow />
+              </Link>
               <a
                 href="#system"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-inter font-medium text-white hover:bg-white/10 transition-all duration-300"
+                className="ts-action ts-action--outline-light"
               >
-                See what we build
+                See what we build <ActionArrow />
               </a>
             </motion.div>
           </div>

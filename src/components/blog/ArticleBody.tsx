@@ -1,4 +1,5 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import { normalizeArticleHeadings } from "@/lib/article-data";
 import type { Article } from "@/lib/blog";
 import ArticleMedia from "./ArticleMedia";
 
@@ -20,7 +21,7 @@ const components: PortableTextComponents = {
 };
 
 export default function ArticleBody({ article }: { article: Article }) {
-  if (article.body?.length) return <PortableText value={article.body} components={components} />;
+  if (article.body?.length) return <PortableText value={normalizeArticleHeadings(article.body)} components={components} />;
   return article.sections.map((section, index) => <section key={section.heading} className={index ? "mt-14 border-t border-black/10 pt-12" : ""}>
     <h2 className="mb-6 font-satoshi text-3xl font-semibold leading-tight tracking-tight text-black">{section.heading}</h2>
     {section.paragraphs.map((paragraph) => <p className="mb-5" key={paragraph}>{paragraph}</p>)}

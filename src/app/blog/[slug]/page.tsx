@@ -1,3 +1,4 @@
+import ActionArrow from "@/components/ActionArrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -154,7 +155,7 @@ export default async function ArticlePage({
                 <h2 id="article-author" className="font-satoshi text-2xl font-semibold text-black">About the author</h2>
                 <p className="mt-3 font-semibold text-black">{article.author}</p>
                 {article.authorDetails.bio && <p className="mt-2">{article.authorDetails.bio}</p>}
-                {article.authorDetails.url && <a href={article.authorDetails.url} className="mt-2 inline-block underline underline-offset-4">Author profile ↗</a>}
+                {article.authorDetails.url && <a href={article.authorDetails.url} className="ts-text-action mt-2 inline-block underline underline-offset-4">Author profile <ActionArrow /></a>}
               </section>
             )}
             <div className="mt-16 border-t border-black/15 pt-7 text-sm text-black/55">
@@ -167,24 +168,24 @@ export default async function ArticlePage({
               Next steps
             </p>
             <Link
-              className="mt-5 block border-b border-black/10 pb-5 font-satoshi text-lg font-semibold hover:underline"
+              className="ts-text-action mt-5 block border-b border-black/10 pb-5 font-satoshi text-lg font-semibold hover:underline"
               href={article.relatedService.href}
             >
-              {article.relatedService.label} ↗
+              {article.relatedService.label} <ActionArrow />
             </Link>
             {article.relatedCaseStudy && (
               <Link
-                className="block border-b border-black/10 py-5 font-satoshi text-lg font-semibold hover:underline"
+                className="ts-text-action block border-b border-black/10 py-5 font-satoshi text-lg font-semibold hover:underline"
                 href={article.relatedCaseStudy.href}
               >
-                {article.relatedCaseStudy.label} ↗
+                {article.relatedCaseStudy.label} <ActionArrow />
               </Link>
             )}
             <Link
-              className="mt-6 inline-block rounded-full bg-black px-5 py-3 font-inter text-sm text-white"
+              className="ts-action ts-action--dark mt-6"
               href={`/contact?source=blog&article=${encodeURIComponent(slug)}`}
             >
-              Discuss your project ↗
+              Discuss your project <ActionArrow />
             </Link>
           </aside>
         </div>

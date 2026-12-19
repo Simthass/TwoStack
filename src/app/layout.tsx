@@ -24,7 +24,7 @@ const satoshi = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "TwoStack | Web, Ecommerce, Mobile App & AI Development Sri Lanka",
+    default: "TwoStack | Custom Software, Web & AI Development",
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "TwoStack | Software Development Agency in Sri Lanka",
+    title: "TwoStack | Custom Software Development Agency",
     description: SITE.description,
     url: SITE.url,
     siteName: SITE.name,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "TwoStack software development Agency in Colombo, Sri Lanka",
+        alt: "TwoStack software development agency",
       },
     ],
     locale: SITE.locale,
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TwoStack | Software Development Agency in Sri Lanka",
+    title: "TwoStack | Custom Software Development Agency",
     description: SITE.description,
     images: ["/og-image.jpg"],
   },

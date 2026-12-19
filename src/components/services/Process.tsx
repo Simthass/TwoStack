@@ -6,23 +6,23 @@ import { useRef } from "react";
 const steps = [
   {
     n: "01",
-    title: "Audit",
-    body: "We sit inside how your business actually runs for a week - where enquiries go, what gets typed twice, what a manager checks every morning by hand.",
+    title: "Understand",
+    body: "We learn how your business runs, what takes up your time and what you want to improve.",
   },
   {
     n: "02",
     title: "Build",
-    body: "We build the three layers that matter for your business first, not all of them for the sake of it. Most builds run 4–6 weeks from kickoff.",
+    body: "We agree on the tools and features you need, then build and test them. The timeline depends on your project.",
   },
   {
     n: "03",
     title: "Launch",
-    body: "A person reviews every automated reply and every report for the first two weeks. Nothing goes fully unsupervised on day one.",
+    body: "We check that everything works and agree on any human review needed before automated tasks go live.",
   },
   {
     n: "04",
     title: "Improve",
-    body: "Once it's stable, we keep watching it monthly - fixing what's off, and telling you honestly what's worth building next.",
+    body: "After launch, we can agree on ongoing support, fixes and useful improvements.",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function Process() {
             className="font-satoshi font-bold text-[#000000] leading-[1.05]"
             style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
           >
-            One process, whichever layers you need.
+            A clear process for every project.
           </h2>
         </motion.div>
 

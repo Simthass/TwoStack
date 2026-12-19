@@ -1,15 +1,15 @@
+import ActionArrow from "@/components/ActionArrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Grain from "@/components/Grain";
-import CtaFooter from "@/components/services/CtaFooter";
 import { Reveal } from "@/components/services/Reveal";
 import { createMetadata, jsonLd, webPageSchema } from "@/lib/seo";
 
 const path = "/process";
 const description =
-  "See how TwoStack plans, designs, builds, launches and supports web, ecommerce, mobile app, ERP, AI automation and WhatsApp AI chatbot projects in Sri Lanka.";
+  "See how TwoStack plans, designs, builds, tests and launches custom software, websites, online stores and AI projects.";
 
 export const metadata: Metadata = createMetadata({
   title: "Our Software Development Process",
@@ -29,8 +29,8 @@ const STEPS = [
   {
     number: "02",
     phase: "Scope",
-    title: "We turn the plan into something clear and buildable.",
-    body: "We decide what's must-have, what can wait, and what's unnecessary. User roles, key screens, data, and delivery milestones are all agreed before we start building — so there's no expensive guesswork halfway through.",
+    title: "We agree on what to build.",
+    body: "We agree on the features, who will use them, the budget and the timeline. We decide what is needed first and what can wait.",
     output:
       "What's included · how it's structured · milestones · what 'done' means",
   },
@@ -45,7 +45,7 @@ const STEPS = [
     number: "04",
     phase: "Build",
     title: "We build it properly, and test as we go.",
-    body: "The frontend, backend, data and integrations are all built together as one product. We review progress regularly, test that things actually work, and keep the process repeatable instead of leaving all the testing until the very end.",
+    body: "We build the screens, data and connections together. We share working versions with you and test as we go.",
     output:
       "Working versions to review · tests · a staging site · progress updates",
   },
@@ -55,7 +55,7 @@ const STEPS = [
     title: "Launch is the start, not the finish line.",
     body: "We check everything works properly in the live environment — including analytics, search engine indexing, and monitoring — and hand it over clearly. After launch, support can cover fixes, security updates and planned improvements.",
     output:
-      "A live, working product · monitoring · handover · a list of what to improve next",
+      "Working software · training · support plan · next steps",
   },
 ] as const;
 
@@ -103,7 +103,7 @@ export default function ProcessPage() {
                 How TwoStack works
               </p>
               <h1 className="mt-5 max-w-5xl font-satoshi text-[clamp(2.7rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-white">
-                A clear process, so you always know what&apos;s happening.
+                Our software development process.
               </h1>
               <div className="mt-8 grid grid-cols-1 gap-7 border-t border-white/12 pt-7 md:grid-cols-[1fr_.7fr] md:gap-16">
                 <p className="max-w-2xl font-inter text-base leading-7 text-white/58 sm:text-lg sm:leading-8">
@@ -115,15 +115,15 @@ export default function ProcessPage() {
                 <div className="flex flex-wrap items-start gap-3 md:justify-end">
                   <Link
                     href="/services"
-                    className="rounded-full border border-white/20 px-5 py-2.5 font-inter text-sm text-white hover:border-white/45"
+                    className="ts-action ts-action--outline-light"
                   >
-                    Explore services
+                    Explore services <ActionArrow />
                   </Link>
                   <Link
                     href="/contact"
-                    className="rounded-full bg-white px-5 py-2.5 font-inter text-sm font-medium text-black hover:bg-white/90"
+                    className="ts-action"
                   >
-                    Start a project ↗
+                    Start a project <ActionArrow />
                   </Link>
                 </div>
               </div>
@@ -197,7 +197,6 @@ export default function ProcessPage() {
           </div>
         </section>
       </main>
-      <CtaFooter />
       <Footer />
     </>
   );

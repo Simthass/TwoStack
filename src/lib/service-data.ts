@@ -55,13 +55,13 @@ export type ServicePageData = {
 export const SERVICES: Record<string, ServicePageData> = {
   "web-development": {
     slug: "web-development",
-    eyebrow: "Web systems / Sri Lanka",
-    title: "Web Development in Sri Lanka that does more than just look good.",
-    metadataTitle: "Web Development in Sri Lanka",
+    eyebrow: "Web applications / Websites",
+    title: "Custom web application development for businesses.",
+    metadataTitle: "Custom Web Application Development",
     description:
-      "Web Development in Sri Lanka by TwoStack. We build fast websites, portals, dashboards and AI-powered web apps for growing businesses.",
+      "Custom web application development services: Next.js websites, business portals, dashboards, secure backends and API integrations.",
     intro:
-      "TwoStack builds websites and web apps that have a real job to do: bring in more enquiries, handle customer requests, connect with your other tools, and load fast even on an average mobile connection.",
+      "We build fast websites and custom web applications that help customers find you, make enquiries and use your services. We connect them to the tools your business already uses.",
     problems: [
       "A website that looks fine but doesn't bring in real enquiries.",
       "Slow loading on mobile, or a site held together with too many plugins.",
@@ -115,10 +115,10 @@ export const SERVICES: Record<string, ServicePageData> = {
       "A website you can keep growing",
     ],
     localNote:
-      "For Sri Lankan businesses, we build around how people actually browse here: mostly on mobile, often through WhatsApp, and paying in LKR — using the payment and business tools your team already relies on.",
+      "We build for the devices, languages and tools your customers use, wherever they are. Our team is based in Colombo, Sri Lanka, and works with clients worldwide.",
     faqs: [
       {
-        question: "Do you build AI-powered websites in Sri Lanka?",
+        question: "Can you integrate AI into an existing web application?",
         answer:
           "Yes. We add AI features like smart search, chat assistants and document handling where they genuinely save time. We don't add AI just to tick a box.",
       },
@@ -126,7 +126,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         question:
           "Can you rebuild my existing website without losing my Google ranking?",
         answer:
-          "Yes. Before rebuilding, we map out your current pages, set up proper redirects, carry over your page titles and descriptions, and check everything is indexed correctly after launch — so you don't lose the ranking you've already earned.",
+          "We plan the move carefully to protect existing SEO. We keep useful URLs, set up redirects where needed and check search visibility after launch. Rankings can still change.",
       },
       {
         question: "Do you only build marketing websites?",
@@ -142,14 +142,14 @@ export const SERVICES: Record<string, ServicePageData> = {
   },
   "ecommerce-development": {
     slug: "ecommerce-development",
-    eyebrow: "Commerce systems / Sri Lanka",
+    eyebrow: "B2B / B2C commerce",
     title:
-      "Ecommerce Development in Sri Lanka, built for the sale and everything after it.",
-    metadataTitle: "Ecommerce Website Development in Sri Lanka",
+      "Custom ecommerce development for wholesale and retail.",
+    metadataTitle: "Custom Ecommerce Development",
     description:
-      "Custom ecommerce website development in Sri Lanka: online stores with payment integrations, inventory, order management and reporting by TwoStack.",
+      "Custom ecommerce development for B2B and B2C stores: tiered pricing, checkout, inventory, order management and business integrations.",
     intro:
-      "A good online store is more than a product page and a checkout button. We connect your storefront to stock levels, orders, payments, customer messages, delivery and the day-to-day admin work that keeps the store running.",
+      "We build online stores for retail and wholesale businesses. Your products, checkout, payments, stock, orders and delivery tools work together, so your team can manage everything more easily.",
     problems: [
       "The store slows down as more products get added.",
       "Orders get copied by hand from one system to another.",
@@ -203,17 +203,17 @@ export const SERVICES: Record<string, ServicePageData> = {
       "Better customer updates",
     ],
     localNote:
-      "Sri Lankan online stores usually need a mix of card payments, bank transfers, cash on delivery, and WhatsApp for customer updates. We build around how your customers actually shop, not a generic template made for a different market.",
+      "We plan your store around your countries, currencies, delivery options and payment methods. This includes local Sri Lankan payment methods and international providers, where your business is eligible.",
     faqs: [
       {
-        question: "Can you connect Sri Lankan payment gateways to my store?",
+        question: "Can you integrate payment gateways for my market?",
         answer:
-          "Yes. We set up the payment options that fit your business, including Sri Lankan bank and payment-provider gateways as well as international options if you need them.",
+          "We check which payment providers support your country, business and currency. We can also assess local Sri Lankan providers and cash on delivery.",
       },
       {
         question: "Can you move my existing store to a new platform?",
         answer:
-          "Yes. We plan the move carefully — products, customers, past orders, URLs and SEO content — so the new store launches without losing what you've already built.",
+          "Yes. We plan how to move products, customer records, orders, URLs and SEO content. We test the move before launching the new store.",
       },
       {
         question: "Do you build the admin side of the store too?",
@@ -229,14 +229,14 @@ export const SERVICES: Record<string, ServicePageData> = {
   },
   "mobile-development": {
     slug: "mobile-development",
-    eyebrow: "Mobile products / Sri Lanka",
+    eyebrow: "iOS / Android",
     title:
-      "Mobile App Development in Sri Lanka, connected to the business behind the app.",
-    metadataTitle: "Mobile App Development in Sri Lanka",
+      "Mobile app development for iOS and Android.",
+    metadataTitle: "Mobile App Development Services",
     description:
-      "Mobile App Development in Sri Lanka by TwoStack. Secure iOS and Android apps with logins, notifications, offline support and full backend systems.",
+      "Mobile app development services for iOS and Android, with secure accounts, notifications, offline workflows and backend integrations.",
     intro:
-      "We build mobile apps as part of a complete system, not on their own. The app, the backend, the logins, the notifications and the admin tools are all designed together, instead of being split between different vendors who don't talk to each other.",
+      "We build iOS and Android apps that work with your website and business software. We plan the app, accounts, notifications and staff tools together.",
     problems: [
       "The app looks good, but the backend can't handle real usage.",
       "Poor internet connection causes lost data or broken screens.",
@@ -254,7 +254,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       },
       {
         title: "Works with a weak connection",
-        body: "The app keeps working, saves data locally and syncs later when a workflow can't just fail on poor signal.",
+        body: "Where needed, the app can save information when the connection is weak and sync it later.",
       },
       {
         title: "Smart notifications",
@@ -290,10 +290,10 @@ export const SERVICES: Record<string, ServicePageData> = {
       "An app that's easy to maintain",
     ],
     localNote:
-      "For Sri Lankan users, we pay close attention to the wide range of Android phones in use, patchy mobile data, and keeping the app usable even when the connection isn't great.",
+      "We plan for the phones, tablets, internet connections and accessibility needs of your users, wherever they are.",
     faqs: [
       {
-        question: "Do you build both Android and iOS apps in Sri Lanka?",
+        question: "Do you develop apps for both Android and iOS?",
         answer:
           "Yes. We build for Android and iOS, choosing a cross-platform or native approach depending on what the app needs.",
       },
@@ -316,14 +316,14 @@ export const SERVICES: Record<string, ServicePageData> = {
   },
   "erp-systems-development": {
     slug: "erp-systems-development",
-    eyebrow: "Business operations / Sri Lanka",
+    eyebrow: "Business operations / ERP",
     title:
-      "ERP Systems Development in Sri Lanka, built around how your business actually runs.",
-    metadataTitle: "ERP Systems Development in Sri Lanka",
+      "Custom ERP software development for your business.",
+    metadataTitle: "Custom ERP Software Development",
     description:
-      "ERP Systems Development in Sri Lanka by TwoStack. POS, inventory, finance, HR, procurement and reporting, all connected in one system.",
+      "Custom ERP development for stock, sales, purchasing, finance, staff and reports. Connect the tools your business uses.",
     intro:
-      "We build ERP systems for businesses that have outgrown disconnected tools and spreadsheets. Point of sale, inventory, finance, HR, procurement and reporting all work off the same, shared information.",
+      "ERP is software that helps you manage your business in one place. We build custom ERP systems for sales, stock, accounts, staff, purchasing and reports, so everyone works from the same information.",
     problems: [
       "The till, the stock room and the accounts don't agree on numbers.",
       "Branch, warehouse and department data arrives late, or only in spreadsheets.",
@@ -333,7 +333,7 @@ export const SERVICES: Record<string, ServicePageData> = {
     capabilities: [
       {
         title: "POS & billing",
-        body: "Fast checkout, discounts, taxes, receipts, returns and exceptions handled properly, not with a workaround.",
+        body: "Manage checkout, discounts, taxes, receipts and returns in one sales system.",
       },
       {
         title: "Inventory & stock control",
@@ -341,7 +341,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       },
       {
         title: "Finance & accounts",
-        body: "Invoicing, expenses, payments and reconciliation connected to real transactions, not a separate spreadsheet.",
+        body: "Manage invoices, expenses and payments, and check them against your sales records.",
       },
       {
         title: "HR & payroll",
@@ -377,11 +377,11 @@ export const SERVICES: Record<string, ServicePageData> = {
       "A record of every change",
     ],
     localNote:
-      "The system can be built around how Sri Lankan businesses actually run: LKR pricing, multiple branches, barcode scanning, EPF/ETF-ready payroll, local receipt formats, and whatever hardware your team already uses.",
+      "We plan around your branches, warehouses, currencies, staff access and reports. We check the payroll, tax and receipt needs of each market, including Sri Lanka.",
     faqs: [
       {
         question:
-          "Can TwoStack build a custom ERP system for my Sri Lankan business?",
+          "Can TwoStack build a custom ERP system for my business?",
         answer:
           "Yes. We build custom ERP systems, including POS, when off-the-shelf software doesn't fit how you work, or doesn't connect to the reports and tools you need.",
       },
@@ -410,14 +410,14 @@ export const SERVICES: Record<string, ServicePageData> = {
   },
   "ai-automation": {
     slug: "ai-automation",
-    eyebrow: "AI inside your software / Sri Lanka",
+    eyebrow: "AI / Workflow automation",
     title:
-      "AI Software Automation in Sri Lanka, built into the tools your team already uses.",
-    metadataTitle: "AI Automation in Sri Lanka",
+      "AI workflow automation services for businesses.",
+    metadataTitle: "AI Workflow Automation Services",
     description:
-      "AI automation in Sri Lanka by TwoStack: custom AI assistants, document search, task routing, workflow automation and reporting for businesses.",
+      "AI workflow automation services: custom assistants, document search, task routing, reporting and secure AI integrations for business systems.",
     intro:
-      "AI automation uses artificial intelligence and software workflows to handle repetitive business tasks. TwoStack builds AI automation in Sri Lanka that connects to the software your business already runs on. That can mean finding answers in your documents, sorting and routing tasks, or writing reports automatically. The AI itself is only one part. What makes it useful is the data it can see, the permissions it has, and how safely it connects to your systems.",
+      "AI workflow automation helps your team spend less time on repetitive tasks. We build AI tools that find information in documents, organise requests, prepare reports and connect to your existing software. Your team stays in control of important decisions.",
     crossLink: {
       text: "Want an AI that chats with your customers on WhatsApp instead?",
       label: "See our WhatsApp AI chatbot",
@@ -432,11 +432,11 @@ export const SERVICES: Record<string, ServicePageData> = {
     capabilities: [
       {
         title: "AI assistants for your team",
-        body: "Your staff ask questions in plain English, Sinhala or Tamil and get answers from your own company information, instead of searching through files.",
+        body: "Your staff ask questions in everyday language and get answers based on your approved company information.",
       },
       {
         title: "Smart document search",
-        body: "Quick answers pulled from your own approved documents and information, with the source shown, not made up.",
+        body: "Find answers in approved documents, with links to the information used.",
       },
       {
         title: "Automated workflows",
@@ -476,7 +476,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       "A clear record of what happened",
     ],
     localNote:
-      "Many Sri Lankan teams work across English, Sinhala and Tamil, and keep information in a mix of spreadsheets, email and chat. We build AI automation around how your team really works, and we test it on your own content, not just a generic demo.",
+      "We test AI using your approved business information and real examples. We agree on which tasks need a person to review them and check the languages your team uses.",
     related: [
       "whatsapp-ai-chatbot",
       "custom-software-development",
@@ -517,15 +517,15 @@ export const SERVICES: Record<string, ServicePageData> = {
   },
   "whatsapp-ai-chatbot": {
     slug: "whatsapp-ai-chatbot",
-    eyebrow: "WhatsApp AI chatbot / Sri Lanka",
+    eyebrow: "Conversational AI / WhatsApp",
     title:
-      "WhatsApp AI Chatbot in Sri Lanka that answers your customers in their own language.",
-    metadataTitle: "WhatsApp AI Chatbot in Sri Lanka",
-    seoTitle: "WhatsApp AI Chatbot for Business in Sri Lanka",
+      "WhatsApp AI chatbot development & business automation.",
+    metadataTitle: "WhatsApp AI Chatbot Development",
+    seoTitle: "WhatsApp Business Automation & AI Chatbots",
     description:
-      "WhatsApp AI chatbot for Sri Lankan businesses. Replies 24/7 in Sinhala, Tamil, English, Singlish and Thanglish. Understands voice notes and product photos.",
+      "Custom WhatsApp business automation for customer support, catalogues, stock and orders, with multilingual AI chatbots, voice notes and human handover.",
     intro:
-      "A WhatsApp AI chatbot automatically answers customer messages using approved business information. TwoStack builds custom chatbots for Sri Lankan businesses that connect to product, price, stock and order data. It understands Sinhala, Tamil, English, Singlish and Thanglish, listens to voice notes, and can recognise a product from a photo your customer sends.",
+      "We build WhatsApp AI chatbots that answer customer questions using your own products, prices, stock and order information. They can handle voice notes, product photos and multiple languages, and pass a conversation to your team when needed.",
     crossLink: {
       text: "Want AI built into your own software instead?",
       label: "See AI software automation",
@@ -535,14 +535,23 @@ export const SERVICES: Record<string, ServicePageData> = {
       "Customers message at night and nobody replies until the next morning.",
       "Your team answers the same questions about price, stock and delivery all day.",
       "Customers send a voice note or a photo and ask, “Do you have this?”",
-      "Customers write in Sinhala, Tamil or English letters, and replies take too long.",
+      "Customers use different languages or informal messages, making consistent replies difficult.",
     ],
     demo: {
       heading: "See how a conversation looks.",
       intro:
-        "Here are three short examples of what your customers could experience on WhatsApp. The chatbot replies in the same language and style the customer used.",
+        "These example chats show how a WhatsApp chatbot can answer customers in their own language.",
       note: "These are example conversations. Your chatbot uses your own products, prices and tone of voice.",
       chats: [
+        {
+          label: "English product enquiry",
+          messages: [
+            { from: "customer", text: "Do you have the black wallet in stock? Can you ship to my address?" },
+            { from: "bot", text: "I can check availability and delivery options. What country and postal code should I use?" },
+            { from: "customer", text: "United Kingdom, SW1A." },
+            { from: "bot", text: "Thanks. I'll check the catalogue and configured delivery rules before confirming the price and shipping options." },
+          ],
+        },
         {
           label: "Singlish text message",
           messages: [
@@ -597,12 +606,12 @@ export const SERVICES: Record<string, ServicePageData> = {
     },
     capabilities: [
       {
-        title: "Instant replies, 24/7",
-        body: "Answers questions about products, prices, delivery and opening hours in seconds, even at 2 a.m. or on a public holiday.",
+        title: "Automatic replies, 24/7",
+        body: "Answer common questions about products, prices, delivery and opening hours even when your team is offline.",
       },
       {
-        title: "Five languages and styles",
-        body: "English, Sinhala, Tamil, Singlish and Thanglish. The chatbot replies in the same language and style your customer used.",
+        title: "Multiple languages and writing styles",
+        body: "Support English, Sinhala, Tamil, Singlish and Thanglish. We test other languages based on your needs.",
       },
       {
         title: "Understands voice notes",
@@ -624,7 +633,7 @@ export const SERVICES: Record<string, ServicePageData> = {
     languages: {
       heading: "Speaks the way your customers actually type.",
       intro:
-        "Many people in Sri Lanka type Sinhala or Tamil using English letters. We call these Singlish (Sinhala in English letters) and Thanglish (Tamil in English letters). Your chatbot understands all five styles below and replies in the one your customer used.",
+        "Customers use different languages and writing styles. Here are five examples, including Sinhala and Tamil written in English letters. We test the language support your customers need before launch.",
       items: [
         {
           name: "English",
@@ -693,13 +702,13 @@ export const SERVICES: Record<string, ServicePageData> = {
       ],
     },
     outcomes: [
-      "Replies in seconds, at any time of day",
+      "Automatic replies, day and night",
       "Fewer repeated questions for your team",
-      "No more lost enquiries after hours",
+      "Fewer missed enquiries after hours",
       "Customers served in their own language",
     ],
     localNote:
-      "WhatsApp is how most Sri Lankans prefer to message a business, and many type Sinhala or Tamil in English letters. Generic chatbots often struggle with that. We build and test yours on the way your customers really write and speak, including voice notes, so it feels natural and not robotic.",
+      "We test customer languages, products and orders before launch. English, Sinhala, Tamil, Singlish and Thanglish are supported examples, and we can assess other languages you need. We also plan customer consent and when staff should take over.",
     related: [
       "ai-automation",
       "ecommerce-development",
@@ -726,7 +735,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         question:
           "How does the product photo feature work? Can it say if an item is available?",
         answer:
-          "When a customer sends a photo, the chatbot compares it with the product photos and details in your product database. If it finds a close match, it tells the customer the item is available, with the price and stock. If it isn't sure, it shows the closest items or asks your team to check, instead of guessing. It works best when your catalogue has clear product photos.",
+          "When a customer sends a photo, the chatbot compares it with the product photos and details in your product database. If it finds a reliable match, it checks the price and stock before replying. If it isn't sure, it shows the closest items or asks your team to check, instead of guessing. It works best when your catalogue has clear product photos.",
       },
       {
         question: "Will the chatbot make up wrong answers?",
@@ -752,7 +761,7 @@ export const SERVICES: Record<string, ServicePageData> = {
         question:
           "How much does a WhatsApp AI chatbot cost, and how long does it take?",
         answer:
-          "It depends on how many products you have, which languages you need and which systems it connects to. We quote each project in LKR after a short chat about your business, and confirm the timeline in the quote. Message us on WhatsApp to get started.",
+          "It depends on your products, languages and existing tools. We agree on the price and timeline first, and explain any ongoing hosting, AI and WhatsApp messaging costs. Contact us to get started.",
       },
       {
         question: "Is my customers' data safe?",
@@ -763,14 +772,14 @@ export const SERVICES: Record<string, ServicePageData> = {
   },
   "custom-software-development": {
     slug: "custom-software-development",
-    eyebrow: "Custom software / Sri Lanka",
+    eyebrow: "Custom business software",
     title:
-      "Custom Software Development in Sri Lanka, shaped around how you actually work.",
-    metadataTitle: "Custom Software Development in Sri Lanka",
+      "Custom business software development.",
+    metadataTitle: "Custom Business Software Development",
     description:
-      "Custom Software Development in Sri Lanka by TwoStack. Business portals, workflow systems, dashboards, admin tools, integrations and automation.",
+      "Custom business software development: customer portals, dashboards, staff tools and connected systems for businesses worldwide.",
     intro:
-      "When spreadsheets, disconnected apps and manual hand-offs start to slow the business down, we replace that friction with software built around how your team actually works.",
+      "When spreadsheets and disconnected apps slow your team down, we build custom software that fits how your business works. Manage everyday tasks, share information and connect your existing tools in one place.",
     problems: [
       "The business has outgrown its spreadsheets.",
       "Staff are typing the same information into multiple tools.",
@@ -792,7 +801,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       },
       {
         title: "Connecting your tools",
-        body: "APIs and syncing between systems that should be sharing data but currently aren't.",
+        body: "Connect existing software so your tools can share information automatically.",
       },
       {
         title: "Task automation",
@@ -810,7 +819,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       },
       {
         label: "02 / The platform",
-        body: "Interfaces, business logic, data and integrations built together as one working product.",
+        body: "Screens, data and business rules built together as one working system.",
       },
       {
         label: "03 / Day-to-day running",
@@ -824,7 +833,7 @@ export const SERVICES: Record<string, ServicePageData> = {
       "Software that fits how you work",
     ],
     localNote:
-      "TwoStack is based in Colombo and can work directly with your team to understand your day-to-day operations, existing software and approval processes before we scope the build.",
+      "We work with local and international teams from Colombo, Sri Lanka. Together, we decide what your software needs to do, who can use it and how to build it in stages.",
     faqs: [
       {
         question: "What counts as custom software development?",

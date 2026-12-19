@@ -1,5 +1,6 @@
 "use client";
 
+import ActionArrow from "@/components/ActionArrow";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -10,42 +11,42 @@ const SERVICES = [
     href: "/services/web-development",
     title: "Web & Ecommerce Development",
     subtitle:
-      "Fast, modern websites and online stores, connected to Sri Lankan bank payments and built to turn visitors into customers.",
+      "Fast websites and online stores with payments, stock and order management.",
   },
   {
     id: "02",
     href: "/services/whatsapp-ai-chatbot",
     title: "WhatsApp AI Chatbot",
     subtitle:
-      "A custom chatbot that replies to your customers on WhatsApp in Sinhala, Tamil, English, Singlish and Thanglish, and understands voice notes and product photos.",
+      "Answer customer messages, check stock and take orders on WhatsApp, in multiple languages.",
   },
   {
     id: "03",
     href: "/services/ai-automation",
     title: "AI Software Automation",
     subtitle:
-      "AI built into your own software: document search, automatic reports, smart task routing and workflow automation.",
+      "Find information, create reports and automate repetitive tasks with AI.",
   },
   {
     id: "04",
     href: "/services/mobile-development",
     title: "Mobile App Development",
     subtitle:
-      "iOS and Android apps that connect smoothly with your website and backend, so everything stays in sync.",
+      "iOS and Android apps that work smoothly with your website and business tools.",
   },
   {
     id: "05",
     href: "/services/erp-systems-development",
     title: "ERP Systems Development",
     subtitle:
-      "POS, inventory, finance, HR and other ERP modules connected in one system, syncing in real time across your entire business.",
+      "Manage sales, stock, finance, staff and reports together in one ERP system.",
   },
   {
     id: "06",
     href: "/services/custom-software-development",
     title: "Custom Software Development",
     subtitle:
-      "We turn your ideas into easy-to-use digital tools, built from the ground up exactly the way you need them.",
+      "Business software, staff tools and customer portals built around the way you work.",
   },
 ] as const;
 
@@ -229,8 +230,8 @@ export default function ServicesMarquee() {
                   </div>
                 </motion.div>
                 <div className="flex justify-center gap-5 pb-3 font-inter text-sm">
-                  <Link href={service.href} className="underline underline-offset-4">Explore {service.title} ↗</Link>
-                  {service.id === "01" && <Link href="/services/ecommerce-development" className="underline underline-offset-4">Ecommerce details ↗</Link>}
+                  <Link href={service.href} className="ts-text-action underline underline-offset-4">Explore {service.title} <ActionArrow /></Link>
+                  {service.id === "01" && <Link href="/services/ecommerce-development" className="ts-text-action underline underline-offset-4">Ecommerce details <ActionArrow /></Link>}
                 </div>
 
                 {index < SERVICES.length - 1 && (

@@ -26,9 +26,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     eyebrow: "Ecommerce Development / Wholesale",
     metadataTitle: "Faux Fur Boa - Wholesale Ecommerce Platform",
     shortDescription:
-      "A full-stack MERN wholesale platform for a professional-grade fur, button and fabric accessories business, built for bulk ordering, tiered pricing and real-time inventory control.",
+      "An online store for wholesale and retail buyers, with bulk pricing, stock management and staff tools.",
     description:
-      "Case study: Faux Fur Boa is a wholesale ecommerce platform built by TwoStack on the MERN stack, with tier-based bulk pricing, an admin control panel and role-based access for a fur and fabric accessories business.",
+      "Faux Fur Boa case study: custom B2B and B2C wholesale ecommerce with quantity pricing, inventory, role-based access and an admin dashboard.",
     heroImage: "/fauxfurboa.webp",
     heroImageAlt:
       "Faux Fur Boa wholesale ecommerce website shown on desktop, tablet and mobile",
@@ -64,7 +64,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Cloudinary",
     ],
     about:
-      "Faux Fur Boa is a wholesale platform built for a business dealing in professional-grade fur materials, buttons and cloth accessories. It's a full-stack MERN application designed to serve both bulk B2B buyers and individual B2C customers from the same catalogue, with tier-based pricing, a full admin control panel, and the operational tooling a wholesale business actually runs on.",
+      "Faux Fur Boa sells fur materials, buttons and fabric accessories to wholesale and retail buyers. We built one online store for both, with prices based on purchase quantity and a dashboard for staff.",
     challenge:
       "A wholesale fur and fabric business needs more than a standard online shop template. Pricing has to change with quantity, the catalogue spans multiple categories - fur materials, buttons, accessories, toys - and staff need to manage products, orders and customers without touching the database directly. On top of that, the store has to serve two different buyer types at once: bulk wholesale accounts and regular retail customers, each with different expectations at checkout.",
     approach:
@@ -95,11 +95,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "amazonshop-lk",
     name: "AmazonShop.lk",
     eyebrow: "Ecommerce Development / Retail",
-    metadataTitle: "AmazonShop.lk - Mobile & Electronics Retail Platform",
+    metadataTitle: "AmazonShop.lk - Electronics Ecommerce",
     shortDescription:
-      "An ecommerce platform for a Colombo-based mobile phone, accessories and desktop devices retailer, taking a walk-in-only store online with secure accounts, a live cart and an AI shopping assistant.",
+      "An online electronics store for a Colombo retailer, with secure accounts, a shopping cart and an AI shopping assistant.",
     description:
-      "Case study: AmazonShop.lk is an ecommerce platform built by TwoStack for a Colombo mobile phone and electronics retailer, with a production-grade authentication system, live cart and wishlist, and a Gemini-powered AI shopping assistant.",
+      "AmazonShop.lk case study: custom electronics ecommerce in Colombo with secure accounts, a live cart, inventory tools and an AI shopping assistant.",
     heroImage: "/project-2.webp",
     heroImageAlt:
       "AmazonShop.lk mobile and electronics ecommerce website shown on desktop, tablet and mobile",
@@ -136,7 +136,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Google Gemini API",
     ],
     about:
-      "AmazonShop.lk is an ecommerce platform for a mobile phone, accessories and desktop devices retailer that, until this project, ran entirely out of a single physical store in Colombo. It's built as a full-stack MERN application with React and Vite on the frontend, and a security-first Node.js and Express backend handling authentication, sessions, orders and an AI-powered support assistant.",
+      "AmazonShop.lk is a Colombo electronics retailer that previously sold from a physical store. We built an online shop with customer accounts, orders and an AI shopping assistant.",
     challenge:
       "The retailer operated walk-in only - no online ordering, no way to browse stock from home, and no digital sales channel for customers who preferred to shop online. The brief was to let customers browse, filter, add to cart and check out securely without visiting the store, while giving staff a clean admin dashboard to manage products, orders, customers and reviews without touching the database directly. The project was delivered sprint by sprint under a formal Agile process, with its own risk, quality and scheduling management alongside the build itself.",
     approach:
@@ -167,11 +167,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "isports-cricket-store",
     name: "iSports Cricket Store",
     eyebrow: "Ecommerce Development / Sports Retail",
-    metadataTitle: "iSports Cricket Store - UAE Cricket Ecommerce & Admin OS",
+    metadataTitle: "iSports UAE - Ecommerce & Admin Platform",
     shortDescription:
-      "A premium ecommerce storefront and secure admin control system for a Dubai-based cricket specialist retailer, positioned as a leading destination for professional cricket gear in the UAE.",
+      "An online cricket equipment store for a Dubai retailer, with stock, orders, customer accounts and staff tools.",
     description:
-      "Case study: iSports Cricket Store is a Next.js 14 ecommerce platform built by TwoStack for a UAE cricket equipment retailer, with a custom-built admin control system, WhatsApp automation and role-based access control.",
+      "iSports UAE case study: custom ecommerce with Next.js, admin operations, WhatsApp automation and role-based access for a cricket equipment retailer.",
     heroImage: "/project-3.webp",
     heroImageAlt:
       "iSports Cricket Store ecommerce website shown on desktop, tablet and mobile",

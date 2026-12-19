@@ -1,9 +1,9 @@
+import ActionArrow from "@/components/ActionArrow";
 import Link from "next/link";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Grain from "@/components/Grain";
-import CtaFooter from "@/components/services/CtaFooter";
 import { Reveal } from "@/components/services/Reveal";
 import type { CaseStudy } from "@/lib/portfolio-data";
 import { CASE_STUDY_ORDER, CASE_STUDIES } from "@/lib/portfolio-data";
@@ -35,7 +35,7 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
                 </p>
               </div>
               <h1 className="max-w-[1000px] font-satoshi text-[clamp(2.25rem,6.5vw,5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
-                {study.name}
+                {study.metadataTitle.replace(" - ", " — ")}
               </h1>
               <p className="mt-7 max-w-3xl font-inter text-base leading-7 text-white/58 sm:text-lg sm:leading-8">
                 {study.shortDescription}
@@ -55,24 +55,24 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-inter text-sm font-medium text-black transition-all hover:-translate-y-0.5 hover:bg-white/90"
+                  className="ts-action"
                 >
-                  Discuss a similar project <span aria-hidden="true">↗</span>
+                  Discuss a similar project <ActionArrow />
                 </Link>
                 <Link
                   href="/portfolio"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-inter text-sm font-medium text-white transition-colors hover:border-white/45"
+                  className="ts-action ts-action--outline-light"
                 >
-                  Back to portfolio
+                  Back to portfolio <ActionArrow />
                 </Link>
                 {study.githubUrl && (
                   <a
                     href={study.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-inter text-sm font-medium text-white transition-colors hover:border-white/45"
+                    className="ts-action ts-action--outline-light"
                   >
-                    View source ↗
+                    View source <ActionArrow />
                   </a>
                 )}
               </div>
@@ -246,7 +246,7 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
                   <h2 className="font-satoshi text-xl font-semibold">Related development services</h2>
                   <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
                     {services.map((service) => (
-                      <li key={service.href}><Link href={service.href} className="font-inter text-sm text-white/75 underline underline-offset-4 hover:text-white">{service.label} ↗</Link></li>
+                      <li key={service.href}><Link href={service.href} className="ts-text-action font-inter text-sm text-white/75 underline underline-offset-4 hover:text-white">{service.label} <ActionArrow /></Link></li>
                     ))}
                   </ul>
                 </div>
@@ -270,9 +270,9 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
                 </div>
                 <Link
                   href="/portfolio"
-                  className="font-inter text-sm text-black/55 hover:text-black"
+                  className="ts-text-action font-inter text-sm text-black/55 hover:text-black"
                 >
-                  View all projects ↗
+                  View all projects <ActionArrow />
                 </Link>
               </div>
             </Reveal>
@@ -292,8 +292,8 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
                   <p className="mt-3 max-w-md font-inter text-sm leading-6 text-black/55">
                     {item.shortDescription}
                   </p>
-                  <span className="mt-6 inline-block font-inter text-sm text-black/45 transition-transform group-hover:translate-x-1">
-                    View case study →
+                  <span className="ts-text-action mt-6 inline-block font-inter text-sm text-black/45 transition-colors">
+                    View case study <ActionArrow />
                   </span>
                 </Link>
               ))}
@@ -301,7 +301,6 @@ export default function PortfolioCaseStudy({ study }: { study: CaseStudy }) {
           </div>
         </section>
       </main>
-      <CtaFooter />
       <Footer />
     </>
   );

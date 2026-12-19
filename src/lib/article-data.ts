@@ -67,3 +67,18 @@ export function normalizeArticle(item: Article): Article {
     readingMinutes: readingMinutes(item.body),
   };
 }
+
+/** Keep article headings beneath the page's H1, even if CMS content starts with H3. */
+export function normalizeArticleHeadings(body: NonNullable<Article["body"]>): NonNullable<Article["body"]> {
+  let hasSection = false;
+  return body.map((block) => {
+    if (block._type !== "block") return block;
+    const style = block.style;
+    if (style === "h1" || style === "h2") {
+      hasSection = true;
+      return style === "h1" ? { ...block, style: "h2" } : block;
+    }
+    if (style === "h3" && !hasSection) return { ...block, style: "h2" };
+    return block;
+  });
+}

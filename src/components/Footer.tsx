@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SITE, SERVICE_LINKS } from "@/lib/site";
 import { useId } from "react";
+import ActionArrow from "@/components/ActionArrow";
 
 const EXPLORE = [
   { label: "Home", href: "/" },
@@ -14,23 +15,6 @@ const EXPLORE = [
   { label: "Insights", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
-
-function ClosingArrow() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M3 12h17m-7-7 7 7-7 7" />
-    </svg>
-  );
-}
 
 function Icon({ name }: { name: string }) {
   name = name.toLowerCase();
@@ -121,14 +105,13 @@ export default function Footer() {
           </div>
           <div className="twostack-footer-copy">
             <p>
-              Let’s discuss your idea and turn it into a powerful, real-world
-              solution.
+              Tell us what you need and what you want to improve. Let’s build the right solution together.
             </p>
             <Link
               href="/contact"
-              className="twostack-footer-button twostack-footer-cta-button"
+              className="ts-action"
             >
-              Get in Touch <ClosingArrow />
+              Get in Touch <ActionArrow />
             </Link>
           </div>
         </div>
@@ -143,8 +126,8 @@ export default function Footer() {
               TwoStack
             </Link>
             <p className="twostack-footer-brand-desc">
-              A software engineering agency building scalable digital products
-              for businesses worldwide.
+              A software development agency building websites, apps and business tools
+              for clients worldwide.
             </p>
             <div className="twostack-footer-socials">
               {Object.entries(SITE.social).map(([name, url]) => (
@@ -240,7 +223,7 @@ export default function Footer() {
       </div>
       <div className="twostack-footer-inner twostack-footer-legal">
         <span>© {new Date().getFullYear()} TwoStack. All rights reserved.</span>
-        <Link href="/contact">Colombo · Sri Lanka · Worldwide</Link>
+        <span>Based in Sri Lanka · Working worldwide</span>
       </div>
     </footer>
   );
@@ -286,43 +269,6 @@ const FOOTER_STYLES = `
   font-style: normal;
 }
 
-.twostack-footer-button {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 26px;
-  width: max-content;
-  max-width: 100%;
-  border-radius: 999px;
-  background: var(--ink);
-  border: 1px solid var(--ink);
-  color: #fff;
-  padding: 11px 23px;
-  font-weight: 750;
-  font-size: 15px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    transform 0.28s,
-    background 0.28s,
-    color 0.28s;
-}
-
-.twostack-footer-button svg {
-  width: 24px;
-  height: 24px;
-  transition: transform 0.28s;
-  flex: none;
-}
-
-.twostack-footer-button:hover {
-  transform: translateY(-2px);
-}
-
-.twostack-footer-button:hover svg {
-  transform: translateX(3px);
-}
 
 .twostack-footer {
   --footer-accent: #fff;
@@ -362,16 +308,6 @@ const FOOTER_STYLES = `
   margin: 0 0 24px;
 }
 
-.twostack-footer .twostack-footer-cta-button {
-  background: #fff;
-  border-color: #fff;
-  color: #000;
-}
-
-.twostack-footer .twostack-footer-cta-button:hover {
-  background: #000;
-  color: #fff;
-}
 
 .twostack-footer-grid {
   display: grid;

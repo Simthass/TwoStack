@@ -42,8 +42,7 @@ export default function AboutIntroSection() {
             letterSpacing: "-0.02em",
           }}
         >
-          Reliable websites, secure mobile apps, and local payment setups, built
-          for Sri Lankan businesses.
+          Software that helps your business work better and grow.
         </motion.h2>
 
         <motion.div
@@ -56,9 +55,7 @@ export default function AboutIntroSection() {
           variants={fadeUpVariants}
           className="mt-8 mb-8 font-inter text-black/60 text-base md:text-lg leading-relaxed max-w-3xl"
         >
-          TwoStack is a software development Agency based in Colombo, Sri Lanka.
-          We build websites, apps and payment systems that connect smoothly with
-          each other, so your business runs faster with less manual work.
+          TwoStack is a software development agency based in Colombo, Sri Lanka, working with businesses worldwide. We build websites, apps and business tools that work together, so you can spend less time on manual work and more on growing your business.
         </motion.p>
       </motion.div>
     </section>

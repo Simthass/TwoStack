@@ -1,3 +1,4 @@
+import ActionArrow from "@/components/ActionArrow";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
@@ -25,14 +26,14 @@ export default function NotFound() {
             below instead.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/" className="rounded-full bg-white px-6 py-3 font-inter text-sm font-medium text-black">
-              Home
+            <Link href="/" className="ts-action">
+              Home <ActionArrow />
             </Link>
-            <Link href="/services" className="rounded-full border border-white/20 px-6 py-3 font-inter text-sm text-white">
-              Services
+            <Link href="/services" className="ts-action ts-action--outline-light">
+              Services <ActionArrow />
             </Link>
-            <Link href="/contact" className="rounded-full border border-white/20 px-6 py-3 font-inter text-sm text-white">
-              Contact
+            <Link href="/contact" className="ts-action ts-action--outline-light">
+              Contact <ActionArrow />
             </Link>
           </div>
         </div>

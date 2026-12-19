@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ActionArrow from "@/components/ActionArrow";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -91,7 +92,7 @@ export default function Nav() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768 && isMobileMenuOpen) {
+      if (window.innerWidth >= 1024 && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
       }
     };
@@ -125,11 +126,11 @@ export default function Nav() {
           duration: 0.6,
           ease: "easeOut" as const,
         }}
-        className="fixed top-0 left-0 right-0 w-full px-4 sm:px-6 md:px-10 py-4 grid grid-cols-3 items-center md:flex md:justify-between z-50 bg-black/50 backdrop-blur-md border-b border-white/5"
+        className="fixed top-0 left-0 right-0 w-full px-4 sm:px-6 md:px-10 py-4 grid grid-cols-3 items-center lg:flex lg:justify-between z-50 bg-black/50 backdrop-blur-md border-b border-white/5"
       >
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden flex flex-col justify-center gap-[5px] p-1 justify-self-start z-50"
+          className="lg:hidden flex flex-col justify-center gap-[5px] p-1 justify-self-start z-50"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
@@ -147,7 +148,7 @@ export default function Nav() {
 
         <Link
           href="/"
-          className="flex items-center gap-2 flex-shrink-0 justify-self-center md:justify-self-auto whitespace-nowrap"
+          className="flex items-center gap-2 flex-shrink-0 justify-self-center lg:justify-self-auto whitespace-nowrap"
           aria-label="TwoStack"
         >
           <Image
@@ -168,14 +169,13 @@ export default function Nav() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="md:hidden flex items-center justify-center bg-[#25D366] text-white p-3 rounded-full flex-shrink-0 justify-self-end shadow-sm"
-          whileTap={{ scale: 0.95 }}
+          className="ts-action ts-action--icon ts-action--mobile justify-self-end"
         >
           <WhatsAppIcon size={20} />
         </motion.a>
 
         <ul
-          className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2"
+          className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2"
           role="list"
         >
           {LINKS.map((link) => (
@@ -187,12 +187,10 @@ export default function Nav() {
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:flex items-center gap-2.5 bg-white text-black hover:bg-[#25D366] hover:text-white font-inter text-[14px] font-medium px-7 py-3 rounded-full transition-all duration-300 flex-shrink-0 shadow-sm hover:shadow-md"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          className="ts-action ts-action--compact ts-action--desktop shrink-0"
         >
-          <WhatsAppIcon size={17} />
-          Chat on WhatsApp
+          <span className="inline-flex items-center gap-2"><WhatsAppIcon size={17} /> Chat on WhatsApp</span>
+          <ActionArrow />
         </motion.a>
       </motion.nav>
 
@@ -204,7 +202,7 @@ export default function Nav() {
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: "easeOut" as const }}
             id="mobile-navigation"
-            className="fixed inset-0 z-40 bg-[#000000] md:hidden flex flex-col items-center justify-center px-6"
+            className="fixed inset-0 z-40 bg-[#000000] lg:hidden flex flex-col items-center justify-center px-6"
           >
             <button
               onClick={() => setIsMobileMenuOpen(false)}
@@ -250,10 +248,10 @@ export default function Nav() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-14 inline-flex items-center gap-2.5 bg-[#25D366] text-white font-inter font-semibold text-sm px-8 py-3.5 rounded-full hover:bg-[#20bd5a] transition-all duration-300"
+              className="ts-action mt-14"
             >
-              <WhatsAppIcon size={16} />
-              Chat on WhatsApp
+              <span className="inline-flex items-center gap-2"><WhatsAppIcon size={16} /> Chat on WhatsApp</span>
+              <ActionArrow />
             </motion.a>
 
             <motion.div
@@ -269,7 +267,7 @@ export default function Nav() {
                 twostacklk@gmail.com
               </a>
               <span className="w-px h-4 bg-white/10" />
-              <span>Colombo · Sri Lanka</span>
+              <span>Based in Colombo · Working worldwide</span>
             </motion.div>
           </motion.div>
         )}
